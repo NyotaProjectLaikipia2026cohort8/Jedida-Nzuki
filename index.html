@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NYOTA  A Woman, A Mission, A Generation</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --blue:#082d63;
+    --green:#168b47;
+    --gold:#e8b42c;
+    --cream:#faf8f1;
+    --ink:#172033;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Poppins,sans-serif;
+}
+
+/* ==============================
+NAVBAR
+============================== */
+
+.navbar{
+    background:rgba(5,25,55,.94)!important;
+    backdrop-filter:blur(15px);
+}
+
+.navbar-brand{
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.navbar-brand span{
+    color:#50d57a;
+}
+
+/* ==============================
+BOOK COVER
+============================== */
+
+.cover{
+
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+
+    position:relative;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(3,20,45,.96),
+        rgba(3,20,45,.55),
+        rgba(3,20,45,.25)
+    ),
+    url("woman.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+}
+
+.cover-content{
+    max-width:800px;
+}
+
+.eyebrow{
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+    font-size:.8rem;
+
+    color:#61dc87;
+
+    font-weight:700;
+}
+
+.cover h1{
+
+    font-family:"DM Serif Display",serif;
+
+    font-size:
+    clamp(3rem,8vw,7rem);
+
+    line-height:.95;
+
+    margin-top:20px;
+}
+
+.cover h1 span{
+    color:#61dc87;
+}
+
+.cover p{
+
+    font-size:1.15rem;
+
+    line-height:1.9;
+
+    max-width:680px;
+
+    color:#e8edf5;
+}
+
+.start-btn{
+
+    background:#168b47;
+
+    color:white;
+
+    border:0;
+
+    padding:15px 32px;
+
+    border-radius:50px;
+
+    font-weight:700;
+
+    margin-top:20px;
+
+    transition:.3s;
+}
+
+.start-btn:hover{
+
+    transform:translateY(-4px);
+
+    background:#20a956;
+
+    color:white;
+}
+
+/* ==============================
+BOOK AREA
+============================== */
+
+.storybook{
+
+    min-height:100vh;
+
+    padding:100px 0;
+}
+
+/* ==============================
+CHAPTER
+============================== */
+
+.chapter{
+
+    display:none;
+
+    min-height:75vh;
+
+    align-items:center;
+}
+
+.chapter.active{
+
+    display:flex;
+
+    animation:
+    pageIn .8s ease;
+}
+
+@keyframes pageIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateX(80px)
+        scale(.97);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateX(0)
+        scale(1);
+    }
+}
+
+/* ==============================
+IMAGE
+============================== */
+
+.character-image{
+
+    position:relative;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 30px 80px
+    rgba(0,0,0,.18);
+
+    background:#ddd;
+}
+
+.character-image img{
+
+    width:100%;
+
+    height:620px;
+
+    object-fit:cover;
+
+    display:block;
+
+    transition:
+    transform 1s ease;
+}
+
+.character-image:hover img{
+
+    transform:scale(1.04);
+}
+
+.image-caption{
+
+    position:absolute;
+
+    left:20px;
+
+    right:20px;
+
+    bottom:20px;
+
+    background:
+    rgba(5,25,55,.82);
+
+    backdrop-filter:blur(12px);
+
+    color:white;
+
+    padding:16px 20px;
+
+    border-radius:18px;
+}
+
+/* ==============================
+CHAPTER TEXT
+============================== */
+
+.chapter-number{
+
+    color:var(--green);
+
+    font-weight:800;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+}
+
+.chapter-title{
+
+    font-family:
+    "DM Serif Display",serif;
+
+    font-size:
+    clamp(2.8rem,5vw,5rem);
+
+    line-height:1;
+
+    color:var(--blue);
+
+    margin:15px 0 25px;
+}
+
+.chapter-text{
+
+    font-size:1.05rem;
+
+    line-height:2;
+
+    color:#536074;
+
+    max-width:600px;
+}
+
+.quote{
+
+    border-left:
+    4px solid var(--green);
+
+    padding-left:20px;
+
+    margin-top:30px;
+
+    font-family:
+    "DM Serif Display",serif;
+
+    font-size:1.5rem;
+
+    color:var(--blue);
+}
+
+/* ==============================
+PAGE TURN CONTROLS
+============================== */
+
+.book-controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-top:50px;
+}
+
+.book-btn{
+
+    border:0;
+
+    padding:15px 28px;
+
+    border-radius:50px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.previous{
+
+    background:#e7edf5;
+
+    color:var(--blue);
+}
+
+.next{
+
+    background:var(--blue);
+
+    color:white;
+}
+
+.book-btn:hover{
+
+    transform:
+    translateY(-3px);
+}
+
+.page-number{
+
+    font-size:.85rem;
+
+    color:#778399;
+}
+
+/* ==============================
+QUOTE PAGE
+============================== */
+
+.quote-page{
+
+    background:var(--blue);
+
+    color:white;
+
+    border-radius:35px;
+
+    padding:80px 40px;
+
+    text-align:center;
+}
+
+.quote-page h2{
+
+    font-family:
+    "DM Serif Display",serif;
+
+    font-size:
+    clamp(2.5rem,6vw,5rem);
+
+    max-width:900px;
+
+    margin:auto;
+}
+
+/* ==============================
+TIMELINE
+============================== */
+
+.mini-timeline{
+
+    margin-top:40px;
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+}
+
+.mini-timeline span{
+
+    background:#e9f7ef;
+
+    color:var(--green);
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-size:.8rem;
+
+    font-weight:600;
+}
+
+/* ==============================
+FINAL
+============================== */
+
+.final-page{
+
+    min-height:80vh;
+
+    display:flex;
+
+    align-items:center;
+
+    background:
+
+    linear-gradient(
+        rgba(5,35,65,.84),
+        rgba(5,35,65,.84)
+    ),
+
+    url("scene9.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    color:white;
+
+    text-align:center;
+}
+
+.final-page h2{
+
+    font-family:
+    "DM Serif Display",serif;
+
+    font-size:
+    clamp(3rem,7vw,6rem);
+}
+
+.tree{
+
+    font-size:6rem;
+
+    animation:
+    treeGrow 2s ease infinite alternate;
+}
+
+@keyframes treeGrow{
+
+    from{
+        transform:scale(.95);
+    }
+
+    to{
+        transform:scale(1.08);
+    }
+}
+
+/* ==============================
+MOBILE
+============================== */
+
+@media(max-width:768px){
+
+    .cover{
+
+        background-position:
+        65% center;
+    }
+
+    .character-image img{
+
+        height:450px;
+    }
+
+    .storybook{
+
+        padding:60px 15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =================================
+NAVIGATION
+================================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+NYOTA <span>STORY</span>
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="#story">
+The Story
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#journey">
+Journey
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#legacy">
+Legacy
+</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- =================================
+BOOK COVER
+================================= -->
+
+<section class="cover">
+
+<div class="container">
+
+<div class="cover-content">
+
+<div class="eyebrow">
+
+NYOTA • ON-JOB EXPERIENCE
+&amp; SKILL DEVELOPMENT
+
+</div>
+
+<h1>
+
+One Woman.<br>
+
+One <span>Mission.</span><br>
+
+Many Lives.
+
+</h1>
+
+<p>
+
+This is the story of a woman who stepped
+into a community not simply to conduct
+training, but to inspire young people to
+discover their potential, develop their
+skills and believe in a better future.
+
+</p>
+
+<button class="start-btn" onclick="startStory()">
+
+Open the Story
+<i class="bi bi-book ms-2"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =================================
+STORYBOOK
+================================= -->
+
+<section id="story" class="storybook">
+
+<div class="container">
+
+
+<!-- =================================
+CHAPTER 1
+================================= -->
+
+<div class="chapter active">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/736x/e3/ec/bb/e3ecbbfb97a33e06952b7e2be5ffc4f8.jpg" alt="The woman begins her journey">
+
+<div class="image-caption">
+
+<i class="bi bi-stars"></i>
+
+The beginning of something bigger.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6">
+
+<div class="chapter-number">
+Chapter 01
+</div>
+
+<h2 class="chapter-title">
+
+The Woman With A Purpose
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+Before the youth gathered around her,
+there was a simple idea:
+
+<strong>
+young people deserve opportunities
+to discover what they are capable of.
+</strong>
+
+</p>
+
+<p>
+
+She arrived with a responsibility —
+to create a space where young people
+could learn, speak, question, participate
+and grow.
+
+</p>
+
+</div>
+
+<div class="quote">
+
+"Sometimes empowerment begins with
+one person deciding to believe in others."
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 2
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6 order-lg-2">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/736x/8e/0e/ab/8e0eabbfa38be88b5ea6aba6da350be7.jpg" alt="Woman welcoming youth">
+
+<div class="image-caption">
+
+Welcoming the youth.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6 order-lg-1">
+
+<div class="chapter-number">
+Chapter 02
+</div>
+
+<h2 class="chapter-title">
+
+First, She Listened
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+She understood that empowerment does
+not begin with speaking.
+
+It begins with listening.
+
+</p>
+
+<p>
+
+She welcomed the young people, learned
+about their experiences and created a
+space where different voices could be
+heard.
+
+</p>
+
+<p>
+
+For some participants, this was more
+than a training session.
+
+It was an opportunity to finally feel
+seen.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 3
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/736x/e9/c9/de/e9c9de6fc22b7fc4e1575a696233aba7.jpg" alt="Woman teaching youth">
+
+<div class="image-caption">
+
+Leading the first lesson.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6">
+
+<div class="chapter-number">
+Chapter 03
+</div>
+
+<h2 class="chapter-title">
+
+Knowledge Became A Tool
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+The classroom became her workshop.
+
+She guided the participants through
+skills that could help them navigate
+the world of work and life.
+
+</p>
+
+<p>
+
+Communication.
+
+Confidence.
+
+Emotional intelligence.
+
+Digital awareness.
+
+Financial literacy.
+
+</p>
+
+<p>
+
+Every lesson had one purpose:
+
+<strong>
+to turn knowledge into opportunity.
+</strong>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 4
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6 order-lg-2">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/736x/8a/c6/d0/8ac6d0a06fc0d297c932efb36e18ed84.jpg" alt="Woman mentoring youth">
+
+<div class="image-caption">
+
+Mentorship happens one conversation
+at a time.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6 order-lg-1">
+
+<div class="chapter-number">
+Chapter 04
+</div>
+
+<h2 class="chapter-title">
+
+She Sat Among Them
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+Leadership did not always mean standing
+at the front of the room.
+
+Sometimes it meant sitting beside
+someone who needed guidance.
+
+</p>
+
+<p>
+
+She encouraged questions.
+
+She challenged assumptions.
+
+She celebrated small victories.
+
+And when someone doubted themselves,
+she reminded them of their potential.
+
+</p>
+
+</div>
+
+<div class="quote">
+
+"Empowerment is not doing everything
+for someone. It is helping them discover
+that they can do it themselves."
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 5
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/1200x/e1/14/90/e11490d53c8695a8c9affcd0063c5147.jpg" alt="Woman facilitating group work">
+
+<div class="image-caption">
+
+Turning ideas into action.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6">
+
+<div class="chapter-number">
+Chapter 05
+</div>
+
+<h2 class="chapter-title">
+
+She Made Learning Practical
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+The youth were no longer simply listening.
+
+They were working.
+
+Discussing.
+
+Creating.
+
+Presenting.
+
+Solving problems together.
+
+</p>
+
+<p>
+
+She became a facilitator —
+allowing the participants themselves
+to become part of the solution.
+
+</p>
+
+<div class="mini-timeline">
+
+<span>Teamwork</span>
+
+<span>Problem Solving</span>
+
+<span>Communication</span>
+
+<span>Leadership</span>
+
+<span>Creativity</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 6
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6 order-lg-2">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/736x/6b/c7/b3/6bc7b312c2caf7fb7ae1f4441145c33d.jpg" alt="Woman empowering young mothers">
+
+<div class="image-caption">
+
+Every young person deserves
+an opportunity.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6 order-lg-1">
+
+<div class="chapter-number">
+Chapter 06
+</div>
+
+<h2 class="chapter-title">
+
+No One Was Left Behind
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+Among the participants were young
+women and young mothers carrying
+responsibilities beyond the classroom.
+
+</p>
+
+<p>
+
+She reminded them that having
+responsibilities does not mean
+giving up on their dreams.
+
+</p>
+
+<p>
+
+Skills could become independence.
+
+Confidence could become leadership.
+
+And opportunity could become
+a new beginning.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 7
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/736x/7c/63/42/7c63420fab6d32522614d1c15ad2afa6.jpg" alt="Woman celebrating with youth">
+
+<div class="image-caption">
+
+A room full of new possibilities.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6">
+
+<div class="chapter-number">
+Chapter 07
+</div>
+
+<h2 class="chapter-title">
+
+Then Came The Celebration
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+Two days can pass quickly.
+
+But what happens during those
+two days can remain with someone
+for years.
+
+</p>
+
+<p>
+
+There were smiles.
+
+Handshakes.
+
+New friendships.
+
+New confidence.
+
+And a renewed belief that the
+future could be different.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 8
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6 order-lg-2">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/236x/86/67/f7/8667f78ab234a31728c01207dfad6927.jpg" alt="Woman participating in community action">
+
+<div class="image-caption">
+
+From learning to community action.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6 order-lg-1">
+
+<div class="chapter-number">
+Chapter 08
+</div>
+
+<h2 class="chapter-title">
+
+The Classroom Was Not The End
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+The final lesson was not written
+on a whiteboard.
+
+It was written in the soil.
+
+</p>
+
+<p>
+
+The group stepped outside and
+turned their attention toward
+something that would outlive
+the training itself.
+
+</p>
+
+<p>
+
+They were going to plant trees.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CHAPTER 9
+================================= -->
+
+<div class="chapter">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<div class="character-image">
+
+<img src="https://i.pinimg.com/736x/c9/a2/61/c9a26187a10436ca40fea767dc6cd67b.jpg" alt="Woman planting a tree with youth">
+
+<div class="image-caption">
+
+Planting something for tomorrow.
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6">
+
+<div class="chapter-number">
+Chapter 09
+</div>
+
+<h2 class="chapter-title">
+
+And She Planted The Future
+
+</h2>
+
+<div class="chapter-text">
+
+<p>
+
+She stood beside the youth,
+her hands in the soil.
+
+</p>
+
+<p>
+
+The tree was small.
+
+The roots were young.
+
+But the meaning was enormous.
+
+</p>
+
+<p>
+
+Just as she had invested in the
+potential of young people,
+the group was now investing in
+the future of their community.
+
+</p>
+
+<div class="quote">
+
+"A seed needs care before it becomes
+a tree. So does a young person's dream."
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================
+CONTROLS
+================================= -->
+
+<div class="book-controls">
+
+<button id="previousBtn" class="book-btn previous" onclick="previousPage()" style="visibility: hidden;">
+
+<i class="bi bi-arrow-left"></i>
+
+Previous
+
+</button>
+
+<span id="pageNumber" class="page-number">Page 1 of 9</span>
+
+<button id="nextBtn" class="book-btn next" onclick="nextPage()">
+        Next
+        <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =================================
+LEGACY
+================================= -->
+
+<section id="legacy" class="py-5">
+
+<div class="container">
+
+<div class="quote-page">
+
+<div class="tree">
+🌱
+</div>
+
+<h2>
+
+She did not simply conduct
+a training program.
+
+She planted possibilities.
+
+</h2>
+
+<p class="lead mt-4">
+
+And when those possibilities grow,
+the impact of her work will be seen
+in the young people who carry the
+lessons forward.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =================================
+FINAL
+================================= -->
+
+<section class="final-page">
+
+<div class="container">
+
+<div class="tree">
+🌳
+</div>
+
+<h2>
+
+Learning today.<br>
+Growing tomorrow.
+
+</h2>
+
+<p class="lead mt-4">
+
+NYOTA • Youth • Skills • Community • Environment
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =================================
+FOOTER
+================================= -->
+
+<footer class="bg-dark text-white text-center py-4">
+
+<div class="container">
+
+<strong>
+NYOTA STORY
+</strong>
+
+<p class="small text-white-50 mb-0 mt-2">
+
+A twenty-day journey of empowerment,
+learning and community action.
+
+</p>
+
+</div>
+
+</footer>
+
+
+<script>
+
+/* ==========================================
+STORYBOOK ENGINE
+========================================== */
+
+const chapters =
+document.querySelectorAll(".chapter");
+
+let currentPage = 0;
+
+
+/* SHOW PAGE */
+
+function showPage(index){
+
+    chapters.forEach(
+        chapter =>
+        chapter.classList.remove("active")
+    );
+
+    chapters[index].classList.add("active");
+
+    document.getElementById(
+        "pageNumber"
+    ).innerText =
+    `Page ${index + 1} of ${chapters.length}`;
+
+
+    /* Previous button */
+
+    document.getElementById(
+        "previousBtn"
+    ).style.visibility =
+    index === 0
+    ? "hidden"
+    : "visible";
+
+
+    /* Next button */
+
+    if(index === chapters.length - 1){
+
+        document.getElementById(
+            "nextBtn"
+        ).innerHTML =
+        `
+        Read Again
+        <i class="bi bi-arrow-repeat ms-2"></i>
+        `;
+
+    }
+
+    else{
+
+        document.getElementById(
+            "nextBtn"
+        ).innerHTML =
+        `
+        Next
+        <i class="bi bi-arrow-right ms-2"></i>
+        `;
+
+    }
+
+}
+
+
+/* NEXT PAGE */
+
+function nextPage(){
+
+    if(currentPage <
+       chapters.length - 1){
+
+        currentPage++;
+
+    }
+
+    else{
+
+        currentPage = 0;
+
+    }
+
+    showPage(currentPage);
+
+    document
+    .getElementById("story")
+    .scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"start"
+
+    });
+
+}
+
+
+/* PREVIOUS PAGE */
+
+function previousPage(){
+
+    if(currentPage > 0){
+
+        currentPage--;
+
+        showPage(currentPage);
+
+    }
+
+}
+
+
+/* OPEN STORY */
+
+function startStory(){
+
+    document
+    .getElementById("story")
+    .scrollIntoView({
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener(
+"keydown",
+function(e){
+
+    if(e.key === "ArrowRight"){
+
+        nextPage();
+
+    }
+
+    if(e.key === "ArrowLeft"){
+
+        previousPage();
+
+    }
+
+});
+
+
+showPage(0);
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body></html>
