@@ -264,16 +264,20 @@ function sheet_(name) {
   return sh;
 }
 function ensureSheets_() {
-  const ss=SpreadsheetApp.getActiveSpreadsheet();
-  Object.keys(APP.HEADERS).forEach(function(name){
-    if(!ss.getSheetByName(name)) {
-      const sh=ss.insertSheet(name), h=APP.HEADERS[name];
-      sh.getRange(1,1,1,h.length).setValues([h]);
-      sh.setFrozenRows(1);
-      sh.getRange(1,1,1,h.length).setBackground('#1B4332').setFontColor('#FFFFFF').setFontWeight('bold');
-      sh.getRange(1,1,Math.max(sh.getMaxRows(),2),h.length).setNumberFormat('@');
-    }
-  });
+  const lock=LockService.getScriptLock();
+  if(!lock.tryLock(10000)) throw new Error('The service is busy. Please try again.');
+  try {
+    const ss=SpreadsheetApp.getActiveSpreadsheet();
+    Object.keys(APP.HEADERS).forEach(function(name){
+      if(!ss.getSheetByName(name)) {
+        const sh=ss.insertSheet(name), h=APP.HEADERS[name];
+        sh.getRange(1,1,1,h.length).setValues([h]);
+        sh.setFrozenRows(1);
+        sh.getRange(1,1,1,h.length).setBackground('#1B4332').setFontColor('#FFFFFF').setFontWeight('bold');
+        sh.getRange(1,1,Math.max(sh.getMaxRows(),2),h.length).setNumberFormat('@');
+      }
+    });
+  } finally { lock.releaseLock(); }
 }
 function audit_(actor,action,target,ipHash,details) {
   sheet_(APP.SHEETS.AUDIT).appendRow([new Date().toISOString(),safeCell_(actor),safeCell_(action),safeCell_(target),safeCell_(ipHash),safeCell_(clean_(details,300))]);
