@@ -102,7 +102,7 @@ const API_URL="https://REPLACE-WITH-YOUR-WORKER.workers.dev";
 const TURNSTILE_SITE_KEY="REPLACE_WITH_TURNSTILE_SITE_KEY";
 const ADMIN_MODE=new URLSearchParams(location.search).get("admin")==="true";
 const $=id=>document.getElementById(id);
-let challengeToken="",challengeWidgets={},session=null,selectedThread=null,threads=[],pollTimer=null,mode="register";
+let challengeToken={},challengeWidgets={},session=null,selectedThread=null,threads=[],pollTimer=null,mode="register";
 try{session=JSON.parse(sessionStorage.getItem("nyota_portal_session")||"null");}catch(e){session=null;}
 function status(id,message,type){const el=$(id);el.textContent=message;el.className="status show "+(type||"info");}
 function clearStatus(id){$(id).className="status";}
