@@ -1,1629 +1,317 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>NYOTA  A Woman, A Mission, A Generation</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-
-<style>
-
-:root{
-    --blue:#082d63;
-    --green:#168b47;
-    --gold:#e8b42c;
-    --cream:#faf8f1;
-    --ink:#172033;
-}
-
-*{
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:Poppins,sans-serif;
-}
-
-/* ==============================
-NAVBAR
-============================== */
-
-.navbar{
-    background:rgba(5,25,55,.94)!important;
-    backdrop-filter:blur(15px);
-}
-
-.navbar-brand{
-    font-weight:800;
-    letter-spacing:1px;
-}
-
-.navbar-brand span{
-    color:#50d57a;
-}
-
-/* ==============================
-BOOK COVER
-============================== */
-
-.cover{
-
-    min-height:100vh;
-
-    display:flex;
-    align-items:center;
-
-    position:relative;
-
-    background:
-    linear-gradient(
-        90deg,
-        rgba(3,20,45,.96),
-        rgba(3,20,45,.55),
-        rgba(3,20,45,.25)
-    ),
-    url("woman.jpg");
-
-    background-size:cover;
-    background-position:center;
-
-    color:white;
-}
-
-.cover-content{
-    max-width:800px;
-}
-
-.eyebrow{
-
-    text-transform:uppercase;
-
-    letter-spacing:4px;
-
-    font-size:.8rem;
-
-    color:#61dc87;
-
-    font-weight:700;
-}
-
-.cover h1{
-
-    font-family:"DM Serif Display",serif;
-
-    font-size:
-    clamp(3rem,8vw,7rem);
-
-    line-height:.95;
-
-    margin-top:20px;
-}
-
-.cover h1 span{
-    color:#61dc87;
-}
-
-.cover p{
-
-    font-size:1.15rem;
-
-    line-height:1.9;
-
-    max-width:680px;
-
-    color:#e8edf5;
-}
-
-.start-btn{
-
-    background:#168b47;
-
-    color:white;
-
-    border:0;
-
-    padding:15px 32px;
-
-    border-radius:50px;
-
-    font-weight:700;
-
-    margin-top:20px;
-
-    transition:.3s;
-}
-
-.start-btn:hover{
-
-    transform:translateY(-4px);
-
-    background:#20a956;
-
-    color:white;
-}
-
-/* ==============================
-BOOK AREA
-============================== */
-
-.storybook{
-
-    min-height:100vh;
-
-    padding:100px 0;
-}
-
-/* ==============================
-CHAPTER
-============================== */
-
-.chapter{
-
-    display:none;
-
-    min-height:75vh;
-
-    align-items:center;
-}
-
-.chapter.active{
-
-    display:flex;
-
-    animation:
-    pageIn .8s ease;
-}
-
-@keyframes pageIn{
-
-    from{
-
-        opacity:0;
-
-        transform:
-        translateX(80px)
-        scale(.97);
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="description" content="NYOTA Laikipia County Cohort 8 — executive status report and impact showcase recognising youth empowerment, skills development and community action under the leadership of Madam Jedida Nzuki.">
+  <title>NYOTA Laikipia | Madam Jedida Nzuki — Executive Impact Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper:#FAF9F6; --stone:#F2EFE9; --ink:#1C1E21; --muted:#686B67;
+      --green:#1B4332; --green2:#315B47; --gold:#B08D57; --line:rgba(28,30,33,.14);
+      --serif:"Cormorant Garamond",Georgia,serif; --sans:"Plus Jakarta Sans",Inter,Arial,sans-serif;
+      --page:1180px; --measure:65ch; --shadow:0 24px 70px rgba(28,30,33,.10);
     }
-
-    to{
-
-        opacity:1;
-
-        transform:
-        translateX(0)
-        scale(1);
-    }
-}
-
-/* ==============================
-IMAGE
-============================== */
-
-.character-image{
-
-    position:relative;
-
-    border-radius:30px;
-
-    overflow:hidden;
-
-    box-shadow:
-    0 30px 80px
-    rgba(0,0,0,.18);
-
-    background:#ddd;
-}
-
-.character-image img{
-
-    width:100%;
-
-    height:620px;
-
-    object-fit:cover;
-
-    display:block;
-
-    transition:
-    transform 1s ease;
-}
-
-.character-image:hover img{
-
-    transform:scale(1.04);
-}
-
-.image-caption{
-
-    position:absolute;
-
-    left:20px;
-
-    right:20px;
-
-    bottom:20px;
-
-    background:
-    rgba(5,25,55,.82);
-
-    backdrop-filter:blur(12px);
-
-    color:white;
-
-    padding:16px 20px;
-
-    border-radius:18px;
-}
-
-/* ==============================
-CHAPTER TEXT
-============================== */
-
-.chapter-number{
-
-    color:var(--green);
-
-    font-weight:800;
-
-    letter-spacing:3px;
-
-    text-transform:uppercase;
-}
-
-.chapter-title{
-
-    font-family:
-    "DM Serif Display",serif;
-
-    font-size:
-    clamp(2.8rem,5vw,5rem);
-
-    line-height:1;
-
-    color:var(--blue);
-
-    margin:15px 0 25px;
-}
-
-.chapter-text{
-
-    font-size:1.05rem;
-
-    line-height:2;
-
-    color:#536074;
-
-    max-width:600px;
-}
-
-.quote{
-
-    border-left:
-    4px solid var(--green);
-
-    padding-left:20px;
-
-    margin-top:30px;
-
-    font-family:
-    "DM Serif Display",serif;
-
-    font-size:1.5rem;
-
-    color:var(--blue);
-}
-
-/* ==============================
-PAGE TURN CONTROLS
-============================== */
-
-.book-controls{
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    gap:15px;
-
-    margin-top:50px;
-}
-
-.book-btn{
-
-    border:0;
-
-    padding:15px 28px;
-
-    border-radius:50px;
-
-    font-weight:700;
-
-    transition:.3s;
-}
-
-.previous{
-
-    background:#e7edf5;
-
-    color:var(--blue);
-}
-
-.next{
-
-    background:var(--blue);
-
-    color:white;
-}
-
-.book-btn:hover{
-
-    transform:
-    translateY(-3px);
-}
-
-.page-number{
-
-    font-size:.85rem;
-
-    color:#778399;
-}
-
-/* ==============================
-QUOTE PAGE
-============================== */
-
-.quote-page{
-
-    background:var(--blue);
-
-    color:white;
-
-    border-radius:35px;
-
-    padding:80px 40px;
-
-    text-align:center;
-}
-
-.quote-page h2{
-
-    font-family:
-    "DM Serif Display",serif;
-
-    font-size:
-    clamp(2.5rem,6vw,5rem);
-
-    max-width:900px;
-
-    margin:auto;
-}
-
-/* ==============================
-TIMELINE
-============================== */
-
-.mini-timeline{
-
-    margin-top:40px;
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:10px;
-}
-
-.mini-timeline span{
-
-    background:#e9f7ef;
-
-    color:var(--green);
-
-    padding:8px 14px;
-
-    border-radius:30px;
-
-    font-size:.8rem;
-
-    font-weight:600;
-}
-
-/* ==============================
-FINAL
-============================== */
-
-.final-page{
-
-    min-height:80vh;
-
-    display:flex;
-
-    align-items:center;
-
-    background:
-
-    linear-gradient(
-        rgba(5,35,65,.84),
-        rgba(5,35,65,.84)
-    ),
-
-    url("scene9.jpg");
-
-    background-size:cover;
-
-    background-position:center;
-
-    color:white;
-
-    text-align:center;
-}
-
-.final-page h2{
-
-    font-family:
-    "DM Serif Display",serif;
-
-    font-size:
-    clamp(3rem,7vw,6rem);
-}
-
-.tree{
-
-    font-size:6rem;
-
-    animation:
-    treeGrow 2s ease infinite alternate;
-}
-
-@keyframes treeGrow{
-
-    from{
-        transform:scale(.95);
-    }
-
-    to{
-        transform:scale(1.08);
-    }
-}
-
-/* ==============================
-MOBILE
-============================== */
-
-@media(max-width:768px){
-
-    .cover{
-
-        background-position:
-        65% center;
-    }
-
-    .character-image img{
-
-        height:450px;
-    }
-
-    .storybook{
-
-        padding:60px 15px;
-    }
-
-}
-
-</style>
-
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    ::selection{background:var(--green);color:#fff}
+    .progress{position:fixed;inset:0 0 auto;height:3px;z-index:1000;background:transparent}
+    .progress span{display:block;width:0;height:100%;background:var(--gold)}
+    .topline{min-height:36px;padding:7px 18px;display:flex;justify-content:center;align-items:center;background:var(--green);color:#fff;text-align:center;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .masthead{width:min(var(--page),calc(100% - 56px));min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--green);font:700 23px var(--serif)}
+    .brand strong{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+    .brand small{display:block;margin-top:3px;color:var(--muted);font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+    .masthead-note{text-align:right;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.15em;line-height:1.7;text-transform:uppercase}
+    .nav-shell{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+    .nav{width:min(var(--page),calc(100% - 56px));min-height:54px;margin:auto;display:flex;justify-content:center;align-items:center;gap:clamp(18px,4vw,48px);overflow-x:auto;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{flex:none;padding:16px 0 14px;border-bottom:2px solid transparent;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+    .nav a:hover,.nav a.active{color:var(--green);border-color:var(--gold)}
+    .wrap{width:min(var(--page),calc(100% - 56px));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
+    .hero{padding:clamp(68px,9vw,118px) 0 88px}
+    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(38px,7vw,88px)}
+    h1,h2,h3,blockquote{font-family:var(--serif);font-weight:500}
+    h1{margin:24px 0 24px;font-size:clamp(58px,7.4vw,100px);line-height:.87;letter-spacing:-.045em}
+    h1 em{color:var(--green);font-weight:500}
+    .hero-copy>p{max-width:58ch;color:#555a55;font-size:13px;line-height:1.95}
+    .hero-copy strong{color:var(--ink)}
+    .hero-meta{display:flex;align-items:center;gap:15px;margin-top:30px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .hero-meta:before{content:"";width:42px;height:1px;background:var(--gold)}
+    .hero-art{position:relative;padding:0 0 30px 27px}
+    .hero-art:before{content:"";position:absolute;inset:26px 25px 0 0;border:1px solid var(--gold)}
+    .hero-photo{position:relative;z-index:1;height:clamp(390px,47vw,570px);overflow:hidden;background:var(--stone)}
+    .hero-photo img{object-position:center}
+    .photo-caption{position:absolute;z-index:2;right:0;bottom:0;padding:12px 18px;background:var(--green);color:white;font:italic 19px var(--serif)}
+    .image-index{position:absolute;z-index:3;top:38px;left:0;writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-size:8px;font-weight:800;letter-spacing:.2em}
+    .section{padding:88px 0}
+    .section.stone{background:var(--stone)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:40px}
+    .kicker{margin-bottom:10px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h2{margin:0;font-size:clamp(43px,5vw,66px);line-height:.95;letter-spacing:-.025em}
+    .section-desc{max-width:43ch;margin:0 0 4px;color:var(--muted);font-size:11px;line-height:1.95}
+    .score-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+    .score{min-height:208px;padding:25px 23px;border-right:1px solid var(--line)}
+    .score:last-child{border-right:0}
+    .score-no{color:var(--gold);font:500 31px var(--serif)}
+    .score h3{margin:21px 0 8px;font-size:25px;line-height:1}
+    .score p{margin:0;color:var(--muted);font-size:10px;line-height:1.85}
+    .score-note{margin:14px 0 0;color:var(--muted);font-size:9px;font-style:italic}
+    .intro-note{max-width:var(--measure);margin:-10px 0 45px;color:var(--muted);font-size:12px;line-height:1.95}
+    .chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(34px,7vw,88px);padding:45px 0;border-top:1px solid var(--line)}
+    .chapter.reverse .chapter-image{order:2}.chapter.reverse .chapter-copy{order:1}
+    .chapter-image{position:relative;aspect-ratio:1.24/1;min-height:320px;overflow:hidden;background:#e6e1d8}
+    .chapter-image img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+    .chapter:hover .chapter-image img{transform:scale(1.035)}
+    .chapter-image:after{content:"";position:absolute;inset:13px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+    .chapter-copy{max-width:500px}
+    .chapter-label{color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+    .chapter h3{margin:13px 0 15px;color:var(--green);font-size:clamp(36px,4vw,49px);line-height:.96}
+    .chapter-copy p{max-width:var(--measure);margin:0 0 12px;color:#5b605b;font-size:11px;line-height:2}
+    .chapter blockquote{margin:22px 0 0;padding-left:17px;border-left:2px solid var(--gold);font-size:21px;font-style:italic;line-height:1.25}
+    .chapter blockquote cite{display:block;margin-top:9px;color:var(--muted);font:800 8px var(--sans);letter-spacing:.13em;text-transform:uppercase}
+    .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+    .pill{padding:6px 10px;background:#e8eee8;color:var(--green);font-size:8px;font-weight:800;letter-spacing:.05em}
+    .outcomes{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line)}
+    .outcome{padding:30px;background:var(--paper)}
+    .outcome-no{color:var(--gold);font:500 34px var(--serif)}
+    .outcome h3{margin:5px 0 8px;color:var(--green);font-size:28px}
+    .outcome p{max-width:58ch;margin:0;color:var(--muted);font-size:10px;line-height:1.95}
+    .outcome small{display:block;margin-top:14px;color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .legacy{padding:105px 0;background:var(--green);color:white;text-align:center}
+    .legacy .eyebrow{color:#e4cca5}
+    .legacy h2{max-width:940px;margin:25px auto;font-size:clamp(45px,6.8vw,82px);line-height:.95}
+    .legacy h2 em{color:#e2c89b}
+    .legacy p{max-width:62ch;margin:auto;color:rgba(255,255,255,.76);font-size:11px;line-height:2}
+    .legacy-sign{margin-top:34px;color:#e2c89b;font:italic 23px var(--serif)}
+    footer{padding:40px 0 25px;background:#142f24;color:rgba(255,255,255,.72)}
+    .footer-top{display:flex;justify-content:space-between;gap:35px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.16)}
+    .footer-title{color:white;font:500 29px var(--serif)}
+    .footer-copy{max-width:44ch;font-size:9px;line-height:1.9}
+    .footer-meta{display:flex;justify-content:space-between;gap:18px;padding-top:18px;color:rgba(255,255,255,.52);font-size:7px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .print-btn{position:fixed;right:22px;bottom:22px;z-index:90;padding:12px 16px;border:0;border-radius:2px;background:var(--green);color:#fff;box-shadow:var(--shadow);cursor:pointer;font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,background .2s}
+    .print-btn:hover{transform:translateY(-3px);background:var(--green2)}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-art{width:min(100%,650px);margin:10px auto 0}.score-grid{grid-template-columns:repeat(2,1fr)}.score:nth-child(2){border-right:0}.score:nth-child(-n+2){border-bottom:1px solid var(--line)}.chapter{gap:28px}.chapter-image{min-height:270px}}
+    @media(max-width:620px){.wrap,.masthead,.nav{width:calc(100% - 36px)}.topline{font-size:7px;letter-spacing:.1em}.masthead{min-height:70px}.masthead-note{display:none}.nav{justify-content:flex-start;gap:23px}.hero{padding:60px 0}.hero-art{padding-left:16px;padding-bottom:24px}.hero-photo{height:380px}h1{font-size:clamp(55px,15vw,76px)}.section{padding:66px 0}.section-head{display:block}.section-desc{margin-top:18px}.score{min-height:190px;padding:19px 15px}.score h3{font-size:21px}.chapter,.chapter.reverse{grid-template-columns:1fr;gap:22px;padding:32px 0}.chapter.reverse .chapter-image,.chapter.reverse .chapter-copy{order:initial}.chapter-image{min-height:250px;aspect-ratio:1.2/1}.chapter h3{font-size:39px}.outcomes{grid-template-columns:1fr}.outcome{padding:25px}.legacy{padding:78px 0}.footer-top,.footer-meta{display:block}.footer-copy{margin-top:12px}.footer-meta span{display:block;margin-top:8px}.print-btn{right:12px;bottom:12px;padding:10px 12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    @media print{@page{size:A4;margin:15mm 13mm}body{background:#fff;font-size:10pt}.progress,.nav-shell,.print-btn{display:none!important}.topline,.legacy,footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap,.masthead{width:100%}.hero{padding:35px 0}.hero-grid{grid-template-columns:1fr 1fr;gap:22px}h1{font-size:48pt}.hero-photo{height:290px}.section{padding:35px 0;break-inside:avoid}.score{min-height:140px;padding:14px}.chapter{gap:20px;padding:22px 0;break-inside:avoid}.chapter-image{min-height:190px}.chapter h3{font-size:29pt}.legacy{padding:50px 15px}.reveal{opacity:1!important;transform:none!important}}
+  </style>
 </head>
-
 <body>
-
-
-<!-- =================================
-NAVIGATION
-================================= -->
-
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-
-<div class="container">
-
-<a class="navbar-brand" href="#">
-NYOTA <span>STORY</span>
-</a>
-
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
-
-<span class="navbar-toggler-icon"></span>
-
-</button>
-
-<div class="collapse navbar-collapse" id="menu">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-<a class="nav-link" href="#story">
-The Story
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#journey">
-Journey
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#legacy">
-Legacy
-</a>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</nav>
-
-
-<!-- =================================
-BOOK COVER
-================================= -->
-
-<section class="cover">
-
-<div class="container">
-
-<div class="cover-content">
-
-<div class="eyebrow">
-
-NYOTA • ON-JOB EXPERIENCE
-&amp; SKILL DEVELOPMENT
-
-</div>
-
-<h1>
-
-One Woman.<br>
-
-One <span>Mission.</span><br>
-
-Many Lives.
-
-</h1>
-
-<p>
-
-This is the story of a woman who stepped
-into a community not simply to conduct
-training, but to inspire young people to
-discover their potential, develop their
-skills and believe in a better future.
-
-</p>
-
-<button class="start-btn" onclick="startStory()">
-
-Open the Story
-<i class="bi bi-book ms-2"></i>
-
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =================================
-STORYBOOK
-================================= -->
-
-<section id="story" class="storybook">
-
-<div class="container">
-
-
-<!-- =================================
-CHAPTER 1
-================================= -->
-
-<div class="chapter active">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/736x/e3/ec/bb/e3ecbbfb97a33e06952b7e2be5ffc4f8.jpg" alt="The woman begins her journey">
-
-<div class="image-caption">
-
-<i class="bi bi-stars"></i>
-
-The beginning of something bigger.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6">
-
-<div class="chapter-number">
-Chapter 01
-</div>
-
-<h2 class="chapter-title">
-
-The Woman With A Purpose
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-Before the youth gathered around her,
-there was a simple idea:
-
-<strong>
-young people deserve opportunities
-to discover what they are capable of.
-</strong>
-
-</p>
-
-<p>
-
-She arrived with a responsibility —
-to create a space where young people
-could learn, speak, question, participate
-and grow.
-
-</p>
-
-</div>
-
-<div class="quote">
-
-"Sometimes empowerment begins with
-one person deciding to believe in others."
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 2
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6 order-lg-2">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/736x/8e/0e/ab/8e0eabbfa38be88b5ea6aba6da350be7.jpg" alt="Woman welcoming youth">
-
-<div class="image-caption">
-
-Welcoming the youth.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6 order-lg-1">
-
-<div class="chapter-number">
-Chapter 02
-</div>
-
-<h2 class="chapter-title">
-
-First, She Listened
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-She understood that empowerment does
-not begin with speaking.
-
-It begins with listening.
-
-</p>
-
-<p>
-
-She welcomed the young people, learned
-about their experiences and created a
-space where different voices could be
-heard.
-
-</p>
-
-<p>
-
-For some participants, this was more
-than a training session.
-
-It was an opportunity to finally feel
-seen.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 3
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/736x/e9/c9/de/e9c9de6fc22b7fc4e1575a696233aba7.jpg" alt="Woman teaching youth">
-
-<div class="image-caption">
-
-Leading the first lesson.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6">
-
-<div class="chapter-number">
-Chapter 03
-</div>
-
-<h2 class="chapter-title">
-
-Knowledge Became A Tool
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-The classroom became her workshop.
-
-She guided the participants through
-skills that could help them navigate
-the world of work and life.
-
-</p>
-
-<p>
-
-Communication.
-
-Confidence.
-
-Emotional intelligence.
-
-Digital awareness.
-
-Financial literacy.
-
-</p>
-
-<p>
-
-Every lesson had one purpose:
-
-<strong>
-to turn knowledge into opportunity.
-</strong>
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 4
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6 order-lg-2">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/736x/8a/c6/d0/8ac6d0a06fc0d297c932efb36e18ed84.jpg" alt="Woman mentoring youth">
-
-<div class="image-caption">
-
-Mentorship happens one conversation
-at a time.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6 order-lg-1">
-
-<div class="chapter-number">
-Chapter 04
-</div>
-
-<h2 class="chapter-title">
-
-She Sat Among Them
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-Leadership did not always mean standing
-at the front of the room.
-
-Sometimes it meant sitting beside
-someone who needed guidance.
-
-</p>
-
-<p>
-
-She encouraged questions.
-
-She challenged assumptions.
-
-She celebrated small victories.
-
-And when someone doubted themselves,
-she reminded them of their potential.
-
-</p>
-
-</div>
-
-<div class="quote">
-
-"Empowerment is not doing everything
-for someone. It is helping them discover
-that they can do it themselves."
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 5
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/1200x/e1/14/90/e11490d53c8695a8c9affcd0063c5147.jpg" alt="Woman facilitating group work">
-
-<div class="image-caption">
-
-Turning ideas into action.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6">
-
-<div class="chapter-number">
-Chapter 05
-</div>
-
-<h2 class="chapter-title">
-
-She Made Learning Practical
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-The youth were no longer simply listening.
-
-They were working.
-
-Discussing.
-
-Creating.
-
-Presenting.
-
-Solving problems together.
-
-</p>
-
-<p>
-
-She became a facilitator —
-allowing the participants themselves
-to become part of the solution.
-
-</p>
-
-<div class="mini-timeline">
-
-<span>Teamwork</span>
-
-<span>Problem Solving</span>
-
-<span>Communication</span>
-
-<span>Leadership</span>
-
-<span>Creativity</span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 6
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6 order-lg-2">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/736x/6b/c7/b3/6bc7b312c2caf7fb7ae1f4441145c33d.jpg" alt="Woman empowering young mothers">
-
-<div class="image-caption">
-
-Every young person deserves
-an opportunity.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6 order-lg-1">
-
-<div class="chapter-number">
-Chapter 06
-</div>
-
-<h2 class="chapter-title">
-
-No One Was Left Behind
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-Among the participants were young
-women and young mothers carrying
-responsibilities beyond the classroom.
-
-</p>
-
-<p>
-
-She reminded them that having
-responsibilities does not mean
-giving up on their dreams.
-
-</p>
-
-<p>
-
-Skills could become independence.
-
-Confidence could become leadership.
-
-And opportunity could become
-a new beginning.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 7
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/736x/7c/63/42/7c63420fab6d32522614d1c15ad2afa6.jpg" alt="Woman celebrating with youth">
-
-<div class="image-caption">
-
-A room full of new possibilities.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6">
-
-<div class="chapter-number">
-Chapter 07
-</div>
-
-<h2 class="chapter-title">
-
-Then Came The Celebration
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-Two days can pass quickly.
-
-But what happens during those
-two days can remain with someone
-for years.
-
-</p>
-
-<p>
-
-There were smiles.
-
-Handshakes.
-
-New friendships.
-
-New confidence.
-
-And a renewed belief that the
-future could be different.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 8
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6 order-lg-2">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/236x/86/67/f7/8667f78ab234a31728c01207dfad6927.jpg" alt="Woman participating in community action">
-
-<div class="image-caption">
-
-From learning to community action.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6 order-lg-1">
-
-<div class="chapter-number">
-Chapter 08
-</div>
-
-<h2 class="chapter-title">
-
-The Classroom Was Not The End
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-The final lesson was not written
-on a whiteboard.
-
-It was written in the soil.
-
-</p>
-
-<p>
-
-The group stepped outside and
-turned their attention toward
-something that would outlive
-the training itself.
-
-</p>
-
-<p>
-
-They were going to plant trees.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CHAPTER 9
-================================= -->
-
-<div class="chapter">
-
-<div class="row align-items-center g-5">
-
-<div class="col-lg-6">
-
-<div class="character-image">
-
-<img src="https://i.pinimg.com/736x/c9/a2/61/c9a26187a10436ca40fea767dc6cd67b.jpg" alt="Woman planting a tree with youth">
-
-<div class="image-caption">
-
-Planting something for tomorrow.
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="col-lg-6">
-
-<div class="chapter-number">
-Chapter 09
-</div>
-
-<h2 class="chapter-title">
-
-And She Planted The Future
-
-</h2>
-
-<div class="chapter-text">
-
-<p>
-
-She stood beside the youth,
-her hands in the soil.
-
-</p>
-
-<p>
-
-The tree was small.
-
-The roots were young.
-
-But the meaning was enormous.
-
-</p>
-
-<p>
-
-Just as she had invested in the
-potential of young people,
-the group was now investing in
-the future of their community.
-
-</p>
-
-<div class="quote">
-
-"A seed needs care before it becomes
-a tree. So does a young person's dream."
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CONTROLS
-================================= -->
-
-<div class="book-controls">
-
-<button id="previousBtn" class="book-btn previous" onclick="previousPage()" style="visibility: hidden;">
-
-<i class="bi bi-arrow-left"></i>
-
-Previous
-
-</button>
-
-<span id="pageNumber" class="page-number">Page 1 of 9</span>
-
-<button id="nextBtn" class="book-btn next" onclick="nextPage()">
-        Next
-        <i class="bi bi-arrow-right ms-2"></i>
-        </button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =================================
-LEGACY
-================================= -->
-
-<section id="legacy" class="py-5">
-
-<div class="container">
-
-<div class="quote-page">
-
-<div class="tree">
-🌱
-</div>
-
-<h2>
-
-She did not simply conduct
-a training program.
-
-She planted possibilities.
-
-</h2>
-
-<p class="lead mt-4">
-
-And when those possibilities grow,
-the impact of her work will be seen
-in the young people who carry the
-lessons forward.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =================================
-FINAL
-================================= -->
-
-<section class="final-page">
-
-<div class="container">
-
-<div class="tree">
-🌳
-</div>
-
-<h2>
-
-Learning today.<br>
-Growing tomorrow.
-
-</h2>
-
-<p class="lead mt-4">
-
-NYOTA • Youth • Skills • Community • Environment
-
-</p>
-
-</div>
-
-</section>
-
-
-<!-- =================================
-FOOTER
-================================= -->
-
-<footer class="bg-dark text-white text-center py-4">
-
-<div class="container">
-
-<strong>
-NYOTA STORY
-</strong>
-
-<p class="small text-white-50 mb-0 mt-2">
-
-A twenty-day journey of empowerment,
-learning and community action.
-
-</p>
-
-</div>
-
-</footer>
-
-
-<script>
-
-/* ==========================================
-STORYBOOK ENGINE
-========================================== */
-
-const chapters =
-document.querySelectorAll(".chapter");
-
-let currentPage = 0;
-
-
-/* SHOW PAGE */
-
-function showPage(index){
-
-    chapters.forEach(
-        chapter =>
-        chapter.classList.remove("active")
-    );
-
-    chapters[index].classList.add("active");
-
-    document.getElementById(
-        "pageNumber"
-    ).innerText =
-    `Page ${index + 1} of ${chapters.length}`;
-
-
-    /* Previous button */
-
-    document.getElementById(
-        "previousBtn"
-    ).style.visibility =
-    index === 0
-    ? "hidden"
-    : "visible";
-
-
-    /* Next button */
-
-    if(index === chapters.length - 1){
-
-        document.getElementById(
-            "nextBtn"
-        ).innerHTML =
-        `
-        Read Again
-        <i class="bi bi-arrow-repeat ms-2"></i>
-        `;
-
-    }
-
-    else{
-
-        document.getElementById(
-            "nextBtn"
-        ).innerHTML =
-        `
-        Next
-        <i class="bi bi-arrow-right ms-2"></i>
-        `;
-
-    }
-
-}
-
-
-/* NEXT PAGE */
-
-function nextPage(){
-
-    if(currentPage <
-       chapters.length - 1){
-
-        currentPage++;
-
-    }
-
-    else{
-
-        currentPage = 0;
-
-    }
-
-    showPage(currentPage);
-
-    document
-    .getElementById("story")
-    .scrollIntoView({
-
-        behavior:"smooth",
-
-        block:"start"
-
-    });
-
-}
-
-
-/* PREVIOUS PAGE */
-
-function previousPage(){
-
-    if(currentPage > 0){
-
-        currentPage--;
-
-        showPage(currentPage);
-
-    }
-
-}
-
-
-/* OPEN STORY */
-
-function startStory(){
-
-    document
-    .getElementById("story")
-    .scrollIntoView({
-
-        behavior:"smooth"
-
-    });
-
-}
-
-
-/* KEYBOARD CONTROLS */
-
-document.addEventListener(
-"keydown",
-function(e){
-
-    if(e.key === "ArrowRight"){
-
-        nextPage();
-
-    }
-
-    if(e.key === "ArrowLeft"){
-
-        previousPage();
-
-    }
-
-});
-
-
-showPage(0);
-
-</script>
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
-
-
-</body></html>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="topline">NYOTA Programme &nbsp;·&nbsp; On-Job Experience &amp; Skill Development &nbsp;·&nbsp; Laikipia County</div>
+
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="NYOTA Laikipia Cohort 8 home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span><strong>NYOTA · Laikipia County</strong><small>Cohort 8 / Executive Impact Dossier</small></span>
+    </a>
+    <div class="masthead-note">A record of learning<br>and community action</div>
+  </header>
+
+  <div class="nav-shell">
+    <nav class="nav" aria-label="Section navigation">
+      <a href="#brief">Executive Brief</a>
+      <a href="#journey">The 9-Chapter Journey</a>
+      <a href="#outcomes">Program Outcomes</a>
+      <a href="#legacy">Legacy</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">NYOTA • On-Job Experience &amp; Skill Development</span>
+          <h1>One Woman.<br>One Mission.<br><em>Many Lives.</em></h1>
+          <p>
+            An executive impact showcase recognising the mentorship and community-centred leadership of
+            <strong>Madam Jedida Nzuki</strong>, Programme Lead for NYOTA Laikipia County, Cohort 8.
+            It documents a journey of practical learning, youth empowerment, inclusion and environmental action —
+            and honours the people whose participation gives the programme its meaning.
+          </p>
+          <div class="hero-meta">Leadership · Learning · Service</div>
+        </div>
+        <figure class="hero-art reveal">
+          <span class="image-index">LAIKIPIA · COHORT 08</span>
+          <div class="hero-photo">
+            <img src="https://i.pinimg.com/736x/e3/ec/bb/e3ecbbfb97a33e06952b7e2be5ffc4f8.jpg" alt="NYOTA programme story image representing the beginning of the cohort journey" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-caption">The beginning of something bigger.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section stone" id="brief">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">01 / Executive Brief</div><h2>A programme with<br>a human centre.</h2></div>
+          <p class="section-desc">NYOTA Cohort 8 is presented as a people-centred learning journey: practical skills, personal growth, peer connection and service to the wider community.</p>
+        </div>
+        <div class="score-grid reveal">
+          <article class="score"><div class="score-no">01</div><h3>Programme<br>Duration</h3><p>A structured on-job experience and skill-development journey. Programme dates and duration can be inserted from the official cohort record.</p></article>
+          <article class="score"><div class="score-no">02</div><h3>Core<br>Curriculum</h3><p>Communication, emotional intelligence, confidence, digital awareness, financial literacy and practical workplace readiness.</p></article>
+          <article class="score"><div class="score-no">03</div><h3>Inclusivity<br>Mandate</h3><p>Encouraging meaningful participation and opportunity for young people, including young women and young mothers.</p></article>
+          <article class="score"><div class="score-no">04</div><h3>Capstone<br>Legacy</h3><p>Taking learning beyond the training space through shared responsibility and community tree-planting.</p></article>
+        </div>
+        <p class="score-note">Reporting standard: this is a qualitative narrative showcase. Add verified dates, participant totals, attendance and measured outcomes only when supported by programme records.</p>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">02 / The Field Report</div><h2>The nine-chapter<br>journey.</h2></div>
+          <p class="section-desc">From listening and life skills to inclusive support, celebration and environmental action — a narrative of learning that reaches beyond the training room.</p>
+        </div>
+        <p class="intro-note reveal">At the heart of this journey is leadership expressed through listening, encouragement and the belief that every young person deserves the opportunity to discover what they can contribute.</p>
+
+        <article class="chapter reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/736x/e3/ec/bb/e3ecbbfb97a33e06952b7e2be5ffc4f8.jpg" alt="Visual representing the start of the NYOTA leadership journey" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 01 · Purpose and leadership</span><h3>The woman<br>with a purpose.</h3><p>Before the youth gathered around her, there was a simple conviction: young people deserve opportunities to discover what they are capable of. Madam Jedida Nzuki's role in the cohort journey is presented through the work of creating a space where participants could learn, speak, question, participate and grow.</p><blockquote>“Sometimes empowerment begins with one person deciding to believe in others.”<cite>Leadership reflection</cite></blockquote></div>
+        </article>
+
+        <article class="chapter reverse reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/736x/8e/0e/ab/8e0eabbfa38be88b5ea6aba6da350be7.jpg" alt="A welcoming moment with young programme participants" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 02 · Listening sessions</span><h3>First, she<br>listened.</h3><p>Empowerment does not begin with speaking. It begins with listening. The opening conversations welcomed participants, made room for different experiences and helped establish a learning environment in which young people could feel heard, respected and included.</p><blockquote>“A meaningful programme starts by understanding the people it serves.”<cite>Learning reflection</cite></blockquote></div>
+        </article>
+
+        <article class="chapter reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/736x/e9/c9/de/e9c9de6fc22b7fc4e1575a696233aba7.jpg" alt="A learning and skills development session" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 03 · Practical life and work skills</span><h3>Knowledge became<br>a tool.</h3><p>The learning space became a place to build practical foundations for life and work. The curriculum brings together communication, confidence, emotional intelligence, digital awareness and financial literacy — skills that can help participants navigate opportunities and everyday responsibilities.</p><blockquote>“The purpose of learning is to turn knowledge into opportunity.”<cite>Learning reflection</cite></blockquote><div class="pill-row"><span class="pill">Communication</span><span class="pill">Emotional intelligence</span><span class="pill">Financial literacy</span><span class="pill">Digital awareness</span></div></div>
+        </article>
+
+        <article class="chapter reverse reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/736x/8a/c6/d0/8ac6d0a06fc0d297c932efb36e18ed84.jpg" alt="Mentorship and guidance in a group learning setting" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 04 · Mentorship</span><h3>She sat<br>among them.</h3><p>Leadership did not always mean standing at the front of the room. Sometimes it meant sitting beside someone who needed guidance. Through questions, encouragement and recognition of small steps, mentorship helped participants see their own capacity to progress.</p><blockquote>“Empowerment is helping someone discover that they can do it themselves.”<cite>Mentorship reflection</cite></blockquote></div>
+        </article>
+
+        <article class="chapter reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/1200x/e1/14/90/e11490d53c8695a8c9affcd0063c5147.jpg" alt="Participants working together during a practical group activity" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 05 · Hands-on collaboration</span><h3>She made learning<br>practical.</h3><p>The youth were no longer simply listening. They were discussing, creating, presenting and solving problems together. Practical group work gave participants opportunities to contribute, share responsibility and recognise the strengths that others bring.</p><blockquote>“Learning becomes stronger when people build something together.”<cite>Learning reflection</cite></blockquote><div class="pill-row"><span class="pill">Teamwork</span><span class="pill">Problem solving</span><span class="pill">Leadership</span><span class="pill">Creativity</span></div></div>
+        </article>
+
+        <article class="chapter reverse reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/736x/6b/c7/b3/6bc7b312c2caf7fb7ae1f4441145c33d.jpg" alt="Inclusive youth empowerment and support for young mothers" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 06 · Inclusion and support</span><h3>No one should<br>be left behind.</h3><p>Among young participants are young women and young mothers who may carry responsibilities beyond the learning space. An inclusive approach recognises those realities and affirms that caregiving responsibilities should not erase ambition, dignity or the opportunity to develop skills.</p><blockquote>“When opportunity makes room for everyone, the whole community moves forward.”<cite>Inclusion commitment</cite></blockquote></div>
+        </article>
+
+        <article class="chapter reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/736x/7c/63/42/7c63420fab6d32522614d1c15ad2afa6.jpg" alt="A celebratory group moment marking progress and shared learning" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 07 · Celebration and recognition</span><h3>Then came<br>the celebration.</h3><p>Celebration recognises effort, progress and the courage to keep learning. Smiles, handshakes, friendships and shared milestones can reinforce belonging and remind participants that achievement is found not only in a final result, but also in the steps taken along the way.</p><blockquote>“Every step forward deserves to be seen and encouraged.”<cite>Learning reflection</cite></blockquote></div>
+        </article>
+
+        <article class="chapter reverse reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/236x/86/67/f7/8667f78ab234a31728c01207dfad6927.jpg" alt="Community environmental action as an extension of the learning journey" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 08 · Environmental responsibility</span><h3>The classroom<br>was not the end.</h3><p>The final lesson was not written on a whiteboard. The cohort took its attention beyond the training space and towards community responsibility. Tree-planting connected learning with environmental stewardship and offered a practical expression of care for the place future generations will inherit.</p><blockquote>“A tree planted today is a promise to tomorrow.”<cite>Community action reflection</cite></blockquote></div>
+        </article>
+
+        <article class="chapter reveal">
+          <div class="chapter-image"><img src="https://i.pinimg.com/736x/c9/a2/61/c9a26187a10436ca40fea767dc6cd67b.jpg" alt="A tree-planting moment representing growth and the future" loading="lazy" decoding="async"></div>
+          <div class="chapter-copy"><span class="chapter-label">Chapter 09 · Legacy and continuity</span><h3>And she planted<br>the future.</h3><p>The tree is a symbol of what the programme hopes to nurture: growth that takes patience, care and shared responsibility. Just as time and attention are invested in the potential of young people, the community invests in a healthier environment and a future shaped by participation.</p><blockquote>“A seed needs care before it becomes a tree. So does a young person's dream.”<cite>Closing reflection</cite></blockquote></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section stone" id="outcomes">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">03 / Program Outcomes</div><h2>Impact beyond<br>the training room.</h2></div>
+          <p class="section-desc">The following areas describe the programme's intended contribution. Add quantitative results only when verified through attendance, assessment and follow-up records.</p>
+        </div>
+        <div class="outcomes reveal">
+          <article class="outcome"><div class="outcome-no">01</div><h3>Workplace readiness</h3><p>Stronger communication, collaboration, emotional awareness and practical confidence to participate constructively in professional settings.</p><small>Personal and professional development</small></article>
+          <article class="outcome"><div class="outcome-no">02</div><h3>Financial confidence</h3><p>Greater familiarity with budgeting, saving and deliberate financial choices as foundations for personal responsibility and independence.</p><small>Life skills and financial capability</small></article>
+          <article class="outcome"><div class="outcome-no">03</div><h3>Inclusive participation</h3><p>A learning environment that values young people's different circumstances and encourages young mothers to remain visible, supported and able to participate.</p><small>Dignity and opportunity</small></article>
+          <article class="outcome"><div class="outcome-no">04</div><h3>Community stewardship</h3><p>Shared environmental action through tree-planting, reinforcing responsibility for local spaces and the generations who will inherit them.</p><small>Environmental responsibility</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="legacy" id="legacy">
+      <div class="wrap reveal">
+        <span class="eyebrow">04 / Legacy &amp; Appreciation</span>
+        <h2>She did not simply conduct a training program.<br><em>She planted possibilities.</em></h2>
+        <p>In recognising Madam Jedida Nzuki, we recognise the value of leadership expressed through kindness, patience, mentorship and a commitment to helping others move forward. May the skills strengthened, confidence encouraged and seeds planted through this journey continue to bear fruit across Laikipia.</p>
+        <div class="legacy-sign">With gratitude, NYOTA Laikipia County · Cohort 8</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><div class="footer-title">NYOTA · Laikipia County</div><div class="footer-copy">On-Job Experience &amp; Skill Development Programme<br>Executive status report and impact showcase · Cohort 8</div></div>
+        <div class="footer-copy"><strong style="color:#fff">With appreciation</strong><br>Dedicated to Madam Jedida Nzuki, Programme Lead, and to every participant, mentor and community member contributing to this journey.</div>
+      </div>
+      <div class="footer-meta"><span>County Government of Laikipia · NYOTA programme</span><span>Cohort 8 · Narrative impact showcase</span><span>© <span id="year"></span> · NYOTA Laikipia</span></div>
+    </div>
+  </footer>
+
+  <button class="print-btn" type="button" onclick="window.print()" aria-label="Print or save this report as PDF">↗ &nbsp; Print / Save PDF</button>
+
+  <script>
+    (() => {
+      const bar = document.getElementById('progressBar');
+      const year = document.getElementById('year');
+      year.textContent = new Date().getFullYear();
+
+      const updateProgress = () => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        const value = total > 0 ? (window.scrollY / total) * 100 : 0;
+        bar.style.width = Math.min(100, Math.max(0, value)) + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, instance) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              instance.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+      }
+
+      const navLinks = [...document.querySelectorAll('.nav a')];
+      const targets = ['brief', 'journey', 'outcomes', 'legacy']
+        .map(id => document.getElementById(id));
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+              const active = link.getAttribute('href') === '#' + entry.target.id;
+              link.classList.toggle('active', active);
+              if (active) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        targets.forEach(target => navObserver.observe(target));
+      }
+    })();
+  </script>
+</body>
+</html>
