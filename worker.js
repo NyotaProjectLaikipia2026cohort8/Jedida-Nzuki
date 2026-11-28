@@ -141,12 +141,18 @@ async function verifyTurnstile(token,ip,env) {
   }
 }
 async function rateLimit(env,key,max,windowSeconds) {
-  if (!env.RATE_LIMITS) throw httpError("Rate limiting is not configured.",503);
-  const bucket = Math.floor(Date.now()/(windowSeconds*1000));
-  const id = "rl:" + await sha256(key + ":" + bucket);
-  const current = Number(await env.RATE_LIMITS.get(id) || "0");
-  if (current >= max) throw httpError("Too many attempts. Please wait before trying again.",429);
-  await env.RATE_LIMITS.put(id,String(current+1),{expirationTtl:windowSeconds+60});
+  if (!env.RATE_LIMITER) throw httpError("Rate limiting is not configured.",503);
+  const split=key.indexOf(":");
+  const scope=split<0 ? "general" : key.slice(0,split);
+  const ip=split<0 ? key : key.slice(split+1);
+  const id=env.RATE_LIMITER.idFromName(ip);
+  const stub=env.RATE_LIMITER.get(id);
+  const response=await stub.fetch("https://rate-limiter/check",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({scope,limit:max,windowSeconds})
+  });
+  const result=await response.json();
+  if(!response.ok || !result.allowed) throw httpError("Too many attempts. Please wait before trying again.",429);
 }
 async function derivePin(pin,salt,pepper) {
   if (!pepper) throw httpError("PIN security is not configured.",503);
@@ -204,3 +210,29 @@ function safeError(e) {return e && e.message ? String(e.message).slice(0,240) : 
 function json(obj,status=200) {return new Response(JSON.stringify(obj),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
 function corsHeaders(origin) {return {"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"86400","Vary":"Origin"};}
 function withCors(response,origin) {const h=new Headers(response.headers);Object.entries(corsHeaders(origin)).forEach(([k,v])=>h.set(k,v));h.set("Cross-Origin-Resource-Policy","same-site");return new Response(response.body,{status:response.status,headers:h});}
+
+/**
+ * Strongly consistent per-IP rate limiter. One Durable Object instance serializes
+ * the hourly event windows for a single client IP; unlike KV, updates are atomic.
+ */
+export class RateLimiter {
+  constructor(ctx, env) { this.ctx=ctx; this.env=env; }
+  async fetch(request) {
+    if(request.method!=="POST") return new Response("Method not allowed",{status:405});
+    let input;
+    try { input=await request.json(); } catch(e) { return Response.json({allowed:false},{status:400}); }
+    const scope=String(input.scope||"general").slice(0,40);
+    const limit=Math.max(1,Math.min(500,Number(input.limit)||1));
+    const windowSeconds=Math.max(60,Math.min(86400,Number(input.windowSeconds)||3600));
+    const now=Date.now(), windowMs=windowSeconds*1000;
+    const allowed=await this.ctx.storage.transaction(async txn=>{
+      const all=(await txn.get("windows"))||{};
+      const recent=(Array.isArray(all[scope])?all[scope]:[]).filter(t=>Number(t)>now-windowMs);
+      if(recent.length>=limit){all[scope]=recent;await txn.put("windows",all);return false;}
+      recent.push(now);all[scope]=recent;
+      await txn.put("windows",all);
+      return true;
+    });
+    return Response.json({allowed:allowed});
+  }
+}
