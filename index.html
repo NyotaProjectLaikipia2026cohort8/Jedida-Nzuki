@@ -31,6 +31,7 @@
   <div class="panel-body">
     <div id="authStatus" class="status" role="status" aria-live="polite"></div>
     <div class="tabs" id="authTabs"><button class="tab active" id="registerTab" type="button">Create account</button><button class="tab" id="loginTab" type="button">Sign in</button></div>
+    <div class="turnstile-wrap"><div id="turnstile"></div></div>
     <form id="registerForm" autocomplete="on">
       <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" maxlength="100" autocomplete="name" required placeholder="Your full name"></div>
       <div class="grid2">
@@ -43,18 +44,15 @@
       </div>
       <div class="field"><label for="role">Your role</label><select id="role" required><option value="">Choose your role</option><option>Cohort 8 Participant</option><option>Youth Applicant</option><option>Community Member</option><option>Partner</option></select></div>
       <div class="field"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px"></div>
-      <div class="turnstile-wrap"><div id="turnstile"></div></div>
       <button class="btn full" id="registerButton" type="submit">Create secure account</button>
     </form>
     <form id="loginForm" class="hidden" autocomplete="on">
       <div class="field"><label for="loginPhone">Registered mobile number</label><input id="loginPhone" inputmode="tel" autocomplete="username" required placeholder="0712 345 678"></div>
       <div class="field"><label for="loginPin">Your PIN</label><input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" autocomplete="current-password" required placeholder="4–6 digits"></div>
-      <div class="turnstile-wrap"><div id="turnstileLogin"></div></div>
       <button class="btn full" id="loginButton" type="submit">Sign in securely</button>
     </form>
     <form id="adminForm" class="hidden" autocomplete="off">
       <div class="field"><label for="adminPin">Office administrator passphrase</label><input id="adminPin" type="password" autocomplete="current-password" required placeholder="Enter office passphrase"></div>
-      <div class="turnstile-wrap"><div id="turnstileAdmin"></div></div>
       <button class="btn gold full" id="adminButton" type="submit">Open office inbox</button>
     </form>
     <p class="trust"><strong>Privacy by design.</strong> Your PIN is never stored in the browser or Google Sheet as plain text. Messages are visible to the programme office and the account holder. Use a PIN unique to this portal.</p>
@@ -109,10 +107,10 @@ try{session=JSON.parse(sessionStorage.getItem("nyota_portal_session")||"null");}
 function status(id,message,type){const el=$(id);el.textContent=message;el.className="status show "+(type||"info");}
 function clearStatus(id){$(id).className="status";}
 function setBusy(button,busy,label){button.disabled=busy;button.innerHTML=busy?'<span class="spinner"></span>Please wait…':label;}
-function tokenFor(action){const widget=action==="register"?"register":action==="login"?"login":"admin";return challengeToken[widget]||"";}
+function tokenFor(action){return challengeToken.register||"";}
 function renderChallenge(){
- if(!TURNSTILE_SITE_KEY||TURNSTILE_SITE_KEY.indexOf("REPLACE_")===0){["turnstile","turnstileLogin","turnstileAdmin"].forEach(id=>$(id).innerHTML='<span class="muted" style="font-size:10px">Anti-spam verification will appear after the portal is configured.</span>');return;}
- const render=()=>{if(!window.turnstile)return;[["register","turnstile"],["login","turnstileLogin"],["admin","turnstileAdmin"]].forEach(([key,id])=>{if(challengeWidgets[key]!==undefined)return;challengeWidgets[key]=turnstile.render("#"+id,{sitekey:TURNSTILE_SITE_KEY,theme:"light",callback:t=>challengeToken[key]=t,"expired-callback":()=>challengeToken[key]="","error-callback":()=>challengeToken[key]=""});});};
+ if(!TURNSTILE_SITE_KEY||TURNSTILE_SITE_KEY.indexOf("REPLACE_")===0){$("turnstile").innerHTML='<span class="muted" style="font-size:10px">Anti-spam verification will appear after the portal is configured.</span>';return;}
+ const render=()=>{if(!window.turnstile||challengeWidgets.main!==undefined)return;challengeWidgets.main=turnstile.render("#turnstile",{sitekey:TURNSTILE_SITE_KEY,theme:"light",callback:t=>{challengeToken.register=t;challengeToken.login=t;challengeToken.admin=t;},"expired-callback":()=>{challengeToken={};},"error-callback":()=>{challengeToken={};}});};
  const timer=setInterval(()=>{if(window.turnstile){clearInterval(timer);render();}},250);setTimeout(()=>clearInterval(timer),10000);
 }
 async function api(action,data){
@@ -124,7 +122,7 @@ async function api(action,data){
 }
 function saveSession(data){session={token:data.token,user:data.user};sessionStorage.setItem("nyota_portal_session",JSON.stringify(session));}
 function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
-function resetChallenge(key){if(challengeWidgets[key]!==undefined&&window.turnstile){turnstile.reset(challengeWidgets[key]);}challengeToken[key]="";}
+function resetChallenge(key){if(challengeWidgets.main!==undefined&&window.turnstile){turnstile.reset(challengeWidgets.main);}challengeToken={};}
 function showAuth(next){stopPolling();$("authPanel").classList.remove("hidden");$("chatPanel").classList.add("hidden");$("authTabs").classList.toggle("hidden",ADMIN_MODE);$("registerForm").classList.toggle("hidden",next!=="register"||ADMIN_MODE);$("loginForm").classList.toggle("hidden",next!=="login"||ADMIN_MODE);$("adminForm").classList.toggle("hidden",!ADMIN_MODE);$("authTitle").textContent=ADMIN_MODE?"Programme office access":next==="register"?"Join the NYOTA community":"Welcome back";$("authSubtitle").textContent=ADMIN_MODE?"Administrator authentication is required to access participant conversations.":next==="register"?"Create a participant account to begin a private conversation with the programme office.":"Sign in with your registered mobile number and portal PIN.";mode=next;}
 function renderMessages(target,messages,admin){
  target.replaceChildren();
