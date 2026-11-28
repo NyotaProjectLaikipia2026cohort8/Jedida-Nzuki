@@ -130,13 +130,13 @@ async function gas(env,payload) {
 }
 async function verifyTurnstile(token,ip,env) {
   if (!env.TURNSTILE_SECRET) throw httpError("Anti-spam verification is not configured.",503);
-  if (!token || typeof token !== "string" || token.length > 4096) throw httpError("Complete the anti-spam check.");
+  if (!token || typeof token !== "string" || token.length > 2048) throw httpError("Complete the anti-spam check.");
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{
     method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
     body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token,remoteip:ip})
   });
   const result = await response.json();
-  if (!result.success || (result.hostname && !["nyotaprojectlaikipia2026cohort8.github.io","localhost"].includes(result.hostname))) {
+  if (!result.success || !["nyotaprojectlaikipia2026cohort8.github.io","localhost"].includes(result.hostname)) {
     throw httpError("Anti-spam verification failed. Please try again.",403);
   }
 }
