@@ -74,7 +74,7 @@ async function route(action,b,ip,env) {
   }
   if (action === "adminLogin") {
     const pin = String(b.pin || "");
-    if (!env.ADMIN_PIN || !constantTimeEqual(pin,env.ADMIN_PIN)) throw httpError("Administrator PIN is incorrect.",401);
+    if (!env.ADMIN_PIN || env.ADMIN_PIN.length < 12 || !constantTimeEqual(pin,env.ADMIN_PIN)) throw httpError("Administrator passphrase is incorrect.",401);
     return {user:{userId:"programme-office",fullName:"Madam Jedida Nzuki’s Office",role:"admin"},
       token:await signSession({sub:"programme-office",role:"admin"},env.SESSION_SECRET,ADMIN_TTL)};
   }
@@ -94,6 +94,10 @@ async function route(action,b,ip,env) {
   if (action === "adminThreads") {
     if (claims.role !== "admin") throw httpError("Administrator access required.",403);
     return (await gas(env,{action:"adminThreads",auth,unreadOnly:!!b.unreadOnly})).data;
+  }
+  if (action === "adminConversation") {
+    if (claims.role !== "admin") throw httpError("Administrator access required.",403);
+    return (await gas(env,{action:"adminConversation",auth,threadId:String(b.threadId || "")})).data;
   }
   if (action === "adminReply") {
     if (claims.role !== "admin") throw httpError("Administrator access required.",403);
