@@ -22,7 +22,12 @@ export default {
     if (request.method !== "POST") return withCors(json({success:false,error:"Method not allowed."},405),origin);
     try {
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-      const body = await request.json();
+      const announcedLength = Number(request.headers.get("Content-Length") || "0");
+      if (announcedLength > 20000) throw httpError("Request is too large.",413);
+      const rawBody = await request.text();
+      if (new TextEncoder().encode(rawBody).length > 20000) throw httpError("Request is too large.",413);
+      let body;
+      try { body = JSON.parse(rawBody); } catch (e) { throw httpError("Invalid JSON request body."); }
       if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Invalid request body.");
       const action = String(body.action || "");
       if (["register","login","adminLogin"].includes(action)) {
