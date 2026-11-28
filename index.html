@@ -1,317 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1B4332">
-  <meta name="description" content="NYOTA Laikipia County Cohort 8 — executive status report and impact showcase recognising youth empowerment, skills development and community action under the leadership of Madam Jedida Nzuki.">
-  <title>NYOTA Laikipia | Madam Jedida Nzuki — Executive Impact Report</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --paper:#FAF9F6; --stone:#F2EFE9; --ink:#1C1E21; --muted:#686B67;
-      --green:#1B4332; --green2:#315B47; --gold:#B08D57; --line:rgba(28,30,33,.14);
-      --serif:"Cormorant Garamond",Georgia,serif; --sans:"Plus Jakarta Sans",Inter,Arial,sans-serif;
-      --page:1180px; --measure:65ch; --shadow:0 24px 70px rgba(28,30,33,.10);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:92px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
-    img{display:block;width:100%;height:100%;object-fit:cover}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    ::selection{background:var(--green);color:#fff}
-    .progress{position:fixed;inset:0 0 auto;height:3px;z-index:1000;background:transparent}
-    .progress span{display:block;width:0;height:100%;background:var(--gold)}
-    .topline{min-height:36px;padding:7px 18px;display:flex;justify-content:center;align-items:center;background:var(--green);color:#fff;text-align:center;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    .masthead{width:min(var(--page),calc(100% - 56px));min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--green);font:700 23px var(--serif)}
-    .brand strong{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-    .brand small{display:block;margin-top:3px;color:var(--muted);font-size:8px;letter-spacing:.12em;text-transform:uppercase}
-    .masthead-note{text-align:right;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.15em;line-height:1.7;text-transform:uppercase}
-    .nav-shell{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-    .nav{width:min(var(--page),calc(100% - 56px));min-height:54px;margin:auto;display:flex;justify-content:center;align-items:center;gap:clamp(18px,4vw,48px);overflow-x:auto;scrollbar-width:none}
-    .nav::-webkit-scrollbar{display:none}
-    .nav a{flex:none;padding:16px 0 14px;border-bottom:2px solid transparent;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-    .nav a:hover,.nav a.active{color:var(--green);border-color:var(--gold)}
-    .wrap{width:min(var(--page),calc(100% - 56px));margin-inline:auto}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
-    .hero{padding:clamp(68px,9vw,118px) 0 88px}
-    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(38px,7vw,88px)}
-    h1,h2,h3,blockquote{font-family:var(--serif);font-weight:500}
-    h1{margin:24px 0 24px;font-size:clamp(58px,7.4vw,100px);line-height:.87;letter-spacing:-.045em}
-    h1 em{color:var(--green);font-weight:500}
-    .hero-copy>p{max-width:58ch;color:#555a55;font-size:13px;line-height:1.95}
-    .hero-copy strong{color:var(--ink)}
-    .hero-meta{display:flex;align-items:center;gap:15px;margin-top:30px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-    .hero-meta:before{content:"";width:42px;height:1px;background:var(--gold)}
-    .hero-art{position:relative;padding:0 0 30px 27px}
-    .hero-art:before{content:"";position:absolute;inset:26px 25px 0 0;border:1px solid var(--gold)}
-    .hero-photo{position:relative;z-index:1;height:clamp(390px,47vw,570px);overflow:hidden;background:var(--stone)}
-    .hero-photo img{object-position:center}
-    .photo-caption{position:absolute;z-index:2;right:0;bottom:0;padding:12px 18px;background:var(--green);color:white;font:italic 19px var(--serif)}
-    .image-index{position:absolute;z-index:3;top:38px;left:0;writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-size:8px;font-weight:800;letter-spacing:.2em}
-    .section{padding:88px 0}
-    .section.stone{background:var(--stone)}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:40px}
-    .kicker{margin-bottom:10px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-    h2{margin:0;font-size:clamp(43px,5vw,66px);line-height:.95;letter-spacing:-.025em}
-    .section-desc{max-width:43ch;margin:0 0 4px;color:var(--muted);font-size:11px;line-height:1.95}
-    .score-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
-    .score{min-height:208px;padding:25px 23px;border-right:1px solid var(--line)}
-    .score:last-child{border-right:0}
-    .score-no{color:var(--gold);font:500 31px var(--serif)}
-    .score h3{margin:21px 0 8px;font-size:25px;line-height:1}
-    .score p{margin:0;color:var(--muted);font-size:10px;line-height:1.85}
-    .score-note{margin:14px 0 0;color:var(--muted);font-size:9px;font-style:italic}
-    .intro-note{max-width:var(--measure);margin:-10px 0 45px;color:var(--muted);font-size:12px;line-height:1.95}
-    .chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(34px,7vw,88px);padding:45px 0;border-top:1px solid var(--line)}
-    .chapter.reverse .chapter-image{order:2}.chapter.reverse .chapter-copy{order:1}
-    .chapter-image{position:relative;aspect-ratio:1.24/1;min-height:320px;overflow:hidden;background:#e6e1d8}
-    .chapter-image img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-    .chapter:hover .chapter-image img{transform:scale(1.035)}
-    .chapter-image:after{content:"";position:absolute;inset:13px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
-    .chapter-copy{max-width:500px}
-    .chapter-label{color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-    .chapter h3{margin:13px 0 15px;color:var(--green);font-size:clamp(36px,4vw,49px);line-height:.96}
-    .chapter-copy p{max-width:var(--measure);margin:0 0 12px;color:#5b605b;font-size:11px;line-height:2}
-    .chapter blockquote{margin:22px 0 0;padding-left:17px;border-left:2px solid var(--gold);font-size:21px;font-style:italic;line-height:1.25}
-    .chapter blockquote cite{display:block;margin-top:9px;color:var(--muted);font:800 8px var(--sans);letter-spacing:.13em;text-transform:uppercase}
-    .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
-    .pill{padding:6px 10px;background:#e8eee8;color:var(--green);font-size:8px;font-weight:800;letter-spacing:.05em}
-    .outcomes{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line)}
-    .outcome{padding:30px;background:var(--paper)}
-    .outcome-no{color:var(--gold);font:500 34px var(--serif)}
-    .outcome h3{margin:5px 0 8px;color:var(--green);font-size:28px}
-    .outcome p{max-width:58ch;margin:0;color:var(--muted);font-size:10px;line-height:1.95}
-    .outcome small{display:block;margin-top:14px;color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-    .legacy{padding:105px 0;background:var(--green);color:white;text-align:center}
-    .legacy .eyebrow{color:#e4cca5}
-    .legacy h2{max-width:940px;margin:25px auto;font-size:clamp(45px,6.8vw,82px);line-height:.95}
-    .legacy h2 em{color:#e2c89b}
-    .legacy p{max-width:62ch;margin:auto;color:rgba(255,255,255,.76);font-size:11px;line-height:2}
-    .legacy-sign{margin-top:34px;color:#e2c89b;font:italic 23px var(--serif)}
-    footer{padding:40px 0 25px;background:#142f24;color:rgba(255,255,255,.72)}
-    .footer-top{display:flex;justify-content:space-between;gap:35px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.16)}
-    .footer-title{color:white;font:500 29px var(--serif)}
-    .footer-copy{max-width:44ch;font-size:9px;line-height:1.9}
-    .footer-meta{display:flex;justify-content:space-between;gap:18px;padding-top:18px;color:rgba(255,255,255,.52);font-size:7px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-    .print-btn{position:fixed;right:22px;bottom:22px;z-index:90;padding:12px 16px;border:0;border-radius:2px;background:var(--green);color:#fff;box-shadow:var(--shadow);cursor:pointer;font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,background .2s}
-    .print-btn:hover{transform:translateY(-3px);background:var(--green2)}
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1;transform:none}
-    @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-art{width:min(100%,650px);margin:10px auto 0}.score-grid{grid-template-columns:repeat(2,1fr)}.score:nth-child(2){border-right:0}.score:nth-child(-n+2){border-bottom:1px solid var(--line)}.chapter{gap:28px}.chapter-image{min-height:270px}}
-    @media(max-width:620px){.wrap,.masthead,.nav{width:calc(100% - 36px)}.topline{font-size:7px;letter-spacing:.1em}.masthead{min-height:70px}.masthead-note{display:none}.nav{justify-content:flex-start;gap:23px}.hero{padding:60px 0}.hero-art{padding-left:16px;padding-bottom:24px}.hero-photo{height:380px}h1{font-size:clamp(55px,15vw,76px)}.section{padding:66px 0}.section-head{display:block}.section-desc{margin-top:18px}.score{min-height:190px;padding:19px 15px}.score h3{font-size:21px}.chapter,.chapter.reverse{grid-template-columns:1fr;gap:22px;padding:32px 0}.chapter.reverse .chapter-image,.chapter.reverse .chapter-copy{order:initial}.chapter-image{min-height:250px;aspect-ratio:1.2/1}.chapter h3{font-size:39px}.outcomes{grid-template-columns:1fr}.outcome{padding:25px}.legacy{padding:78px 0}.footer-top,.footer-meta{display:block}.footer-copy{margin-top:12px}.footer-meta span{display:block;margin-top:8px}.print-btn{right:12px;bottom:12px;padding:10px 12px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-    @media print{@page{size:A4;margin:15mm 13mm}body{background:#fff;font-size:10pt}.progress,.nav-shell,.print-btn{display:none!important}.topline,.legacy,footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap,.masthead{width:100%}.hero{padding:35px 0}.hero-grid{grid-template-columns:1fr 1fr;gap:22px}h1{font-size:48pt}.hero-photo{height:290px}.section{padding:35px 0;break-inside:avoid}.score{min-height:140px;padding:14px}.chapter{gap:20px;padding:22px 0;break-inside:avoid}.chapter-image{min-height:190px}.chapter h3{font-size:29pt}.legacy{padding:50px 15px}.reveal{opacity:1!important;transform:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1B4332">
+<meta name="description" content="A secure public registration and direct messaging portal for NYOTA Laikipia County Cohort 8 and the Office of Madam Jedida Nzuki.">
+<title>NYOTA Laikipia | Participant Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>
+:root{--paper:#FAF9F6;--stone:#F2EFE9;--ink:#1C1E21;--muted:#68716B;--green:#1B4332;--green2:#315B47;--gold:#B08D57;--line:rgba(28,30,33,.13);--white:#fff;--serif:"Playfair Display",Georgia,serif;--sans:"Plus Jakarta Sans",Arial,sans-serif;--shadow:0 22px 65px rgba(26,42,32,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 90% 8%,rgba(176,141,87,.10),transparent 27rem),var(--paper);color:var(--ink);font:14px/1.65 var(--sans);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.topline{background:var(--green);color:#f8f7f2;padding:9px 20px;text-align:center;font-size:10px;letter-spacing:.17em;text-transform:uppercase}.shell{width:min(1100px,calc(100% - 36px));margin:auto}.masthead{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.seal{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--green);font:600 18px var(--serif);background:#fff}.brand strong{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}.brand span{display:block;color:var(--muted);font-size:11px}.navlink{font-size:11px;color:var(--muted);text-decoration:none}.hero{padding:48px 0 32px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}.hero h1{font:600 clamp(35px,5vw,57px)/1.08 var(--serif);letter-spacing:-.035em;color:var(--green);margin:14px 0 16px;max-width:720px}.hero p{max-width:620px;color:var(--muted);margin:0}.hero-note{border-left:2px solid var(--gold);padding:8px 0 8px 19px;color:var(--muted);font-size:12px}.hero-note strong{display:block;color:var(--ink);font:600 19px var(--serif);margin-bottom:4px}.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:25px;align-items:start;padding:15px 0 64px}.panel{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:23px 25px 17px;border-bottom:1px solid var(--line)}.panel-head h2{font:600 25px var(--serif);color:var(--green);margin:3px 0 5px}.panel-head p{margin:0;color:var(--muted);font-size:12px}.panel-body{padding:24px 25px}.tabs{display:flex;gap:7px;background:var(--stone);padding:5px;border-radius:12px;margin-bottom:21px}.tab{flex:1;border:0;border-radius:9px;padding:10px;background:transparent;color:var(--muted);font-weight:700;font-size:11px}.tab.active{background:#fff;color:var(--green);box-shadow:0 2px 8px #1c1e2112}.field{margin-bottom:14px}.field label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#58635b;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dcded8;background:#fff;border-radius:10px;padding:12px 13px;outline:none;color:var(--ink);font-size:13px;transition:border .2s,box-shadow .2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #1b433214}.field small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:10px;padding:13px 17px;background:var(--green);color:white;font-size:11px;font-weight:800;letter-spacing:.06em;transition:transform .2s,background .2s}.btn:hover{background:var(--green2);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.btn.secondary{background:#fff;color:var(--green);border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#fff}.btn.full{width:100%}.muted{color:var(--muted)}.status{display:none;padding:11px 13px;border-radius:10px;font-size:12px;margin:0 0 15px}.status.show{display:block}.status.error{background:#fff0ed;color:#9b3324;border:1px solid #f2c8bf}.status.success{background:#edf6ef;color:#24583b;border:1px solid #c8e1ce}.status.info{background:#f2f4f1;color:#536158;border:1px solid #dce2db}.turnstile-wrap{margin:13px 0;min-height:65px}.trust{font-size:10px;color:var(--muted);margin-top:13px}.trust strong{color:var(--green)}.sidecard{padding:22px;background:var(--green);color:#f7f6f0;border-radius:17px;position:sticky;top:20px}.sidecard .eyebrow{color:#d6bd91}.sidecard h3{font:600 25px/1.2 var(--serif);margin:10px 0}.sidecard p{color:#e0e8e1;font-size:12px}.side-rule{height:1px;background:#ffffff2b;margin:18px 0}.sidecard li{font-size:11px;color:#e0e8e1;margin:9px 0}.sidecard a{color:#e9d4af}.foot{border-top:1px solid var(--line);padding:18px 0 30px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:10px}.hidden{display:none!important}.chat-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.office{display:flex;align-items:center;gap:10px}.office-mark{width:37px;height:37px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:600 16px var(--serif)}.office strong{display:block;font-size:12px;color:var(--green)}.office span{display:block;color:var(--muted);font-size:10px}.chat-window{height:390px;overflow:auto;background:#f5f3ed;border:1px solid var(--line);border-radius:13px;padding:16px;margin:17px 0;display:flex;flex-direction:column;gap:11px}.bubble{max-width:83%;padding:11px 13px;border-radius:13px;background:#fff;border:1px solid #e5e2da;align-self:flex-start;box-shadow:0 3px 12px #1c1e2108}.bubble.mine{align-self:flex-end;background:#e8f0e9;border-color:#d6e3d8}.bubble .meta{font-size:9px;color:var(--muted);margin-bottom:4px}.bubble p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.bubble .tag{font-size:9px;color:var(--gold);font-weight:800;margin-top:5px}.compose{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.compose textarea{min-height:75px;resize:vertical}.compose-tools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:9px 0 0}.counter{font-size:10px;color:var(--muted)}.thread-list{display:grid;gap:9px;margin:16px 0}.thread{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px}.thread.selected{border-color:var(--gold);background:#fbf8f1}.thread strong{display:block;color:var(--green);font-size:12px}.thread span{display:block;color:var(--muted);font-size:10px}.thread p{margin:5px 0 0;font-size:11px;color:var(--ink)}.admin-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}.admin-list{max-height:540px;overflow:auto}.admin-chat{min-width:0}.filter{display:flex;align-items:center;justify-content:space-between;gap:10px}.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#f1e8d9;color:#72562f;font-size:9px;font-weight:800}.empty{color:var(--muted);text-align:center;padding:35px 10px;font-size:12px}.spinner{display:inline-block;width:13px;height:13px;border:2px solid #ffffff70;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.fade{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:34px;gap:18px}.main{grid-template-columns:1fr}.sidecard{position:static}.admin-layout{grid-template-columns:1fr}.admin-list{max-height:220px}.hero-note{max-width:450px}}@media(max-width:520px){.shell{width:min(100% - 24px,1100px)}.masthead{padding:16px 0}.navlink{font-size:10px}.hero{padding:30px 0 20px}.panel-head,.panel-body{padding:19px}.grid2{grid-template-columns:1fr;gap:0}.compose{grid-template-columns:1fr}.compose .btn{width:100%}.chat-window{height:350px;padding:11px}.foot{display:block}.foot span{display:block;margin:4px 0}}
+</style>
 </head>
 <body>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-  <div class="topline">NYOTA Programme &nbsp;·&nbsp; On-Job Experience &amp; Skill Development &nbsp;·&nbsp; Laikipia County</div>
-
-  <header class="masthead">
-    <a class="brand" href="#top" aria-label="NYOTA Laikipia Cohort 8 home">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span><strong>NYOTA · Laikipia County</strong><small>Cohort 8 / Executive Impact Dossier</small></span>
-    </a>
-    <div class="masthead-note">A record of learning<br>and community action</div>
-  </header>
-
-  <div class="nav-shell">
-    <nav class="nav" aria-label="Section navigation">
-      <a href="#brief">Executive Brief</a>
-      <a href="#journey">The 9-Chapter Journey</a>
-      <a href="#outcomes">Program Outcomes</a>
-      <a href="#legacy">Legacy</a>
-    </nav>
+<div class="topline">NYOTA · On-Job Experience &amp; Skill Development · Laikipia County · Cohort 8</div>
+<header class="shell masthead">
+  <div class="brand"><div class="seal">N</div><div><strong>NYOTA Laikipia</strong><span>Participant &amp; Community Portal</span></div></div>
+  <a class="navlink" href="./impact-report.html">Programme impact report ↗</a>
+</header>
+<section class="shell hero">
+  <div><div class="eyebrow">A direct line to the programme office</div><h1>Every voice deserves a place at the table.</h1><p>Register as a participant or community member, then send a private message to Madam Jedida Nzuki’s Office. This portal supports mentorship enquiries, Cohort 8 assistance and community initiatives.</p></div>
+  <div class="hero-note"><strong>Madam Jedida Nzuki</strong>Programme Lead · NYOTA Laikipia County, Cohort 8<br><span class="muted">Official participant communication channel</span></div>
+</section>
+<main class="shell main">
+<section class="panel" id="authPanel">
+  <div class="panel-head"><div class="eyebrow">Secure access</div><h2 id="authTitle">Join the NYOTA community</h2><p id="authSubtitle">Create a participant account to begin a private conversation with the programme office.</p></div>
+  <div class="panel-body">
+    <div id="authStatus" class="status" role="status" aria-live="polite"></div>
+    <div class="tabs" id="authTabs"><button class="tab active" id="registerTab" type="button">Create account</button><button class="tab" id="loginTab" type="button">Sign in</button></div>
+    <form id="registerForm" autocomplete="on">
+      <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" maxlength="100" autocomplete="name" required placeholder="Your full name"></div>
+      <div class="grid2">
+        <div class="field"><label for="regPhone">Mobile number</label><input id="regPhone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="0712 345 678"></div>
+        <div class="field"><label for="regPin">Create PIN</label><input id="regPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required placeholder="4–6 digits"><small>Do not reuse your mobile money PIN.</small></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="subCounty">Sub-County</label><select id="subCounty" required><option value="">Choose sub-county</option><option>Laikipia East</option><option>Laikipia West</option><option>Laikipia North</option><option>Other / Outside Laikipia</option></select></div>
+        <div class="field"><label for="ward">Ward / Location</label><input id="ward" maxlength="80" required placeholder="Your ward or location"></div>
+      </div>
+      <div class="field"><label for="role">Your role</label><select id="role" required><option value="">Choose your role</option><option>Cohort 8 Participant</option><option>Youth Applicant</option><option>Community Member</option><option>Partner</option></select></div>
+      <div class="field"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px"></div>
+      <div class="turnstile-wrap"><div id="turnstile"></div></div>
+      <button class="btn full" id="registerButton" type="submit">Create secure account</button>
+    </form>
+    <form id="loginForm" class="hidden" autocomplete="on">
+      <div class="field"><label for="loginPhone">Registered mobile number</label><input id="loginPhone" inputmode="tel" autocomplete="username" required placeholder="0712 345 678"></div>
+      <div class="field"><label for="loginPin">Your PIN</label><input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" autocomplete="current-password" required placeholder="4–6 digits"></div>
+      <div class="turnstile-wrap"><div id="turnstileLogin"></div></div>
+      <button class="btn full" id="loginButton" type="submit">Sign in securely</button>
+    </form>
+    <form id="adminForm" class="hidden" autocomplete="off">
+      <div class="field"><label for="adminPin">Office administrator passphrase</label><input id="adminPin" type="password" autocomplete="current-password" required placeholder="Enter office passphrase"></div>
+      <div class="turnstile-wrap"><div id="turnstileAdmin"></div></div>
+      <button class="btn gold full" id="adminButton" type="submit">Open office inbox</button>
+    </form>
+    <p class="trust"><strong>Privacy by design.</strong> Your PIN is never stored in the browser or Google Sheet as plain text. Messages are visible to the programme office and the account holder. Use a PIN unique to this portal.</p>
   </div>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow">NYOTA • On-Job Experience &amp; Skill Development</span>
-          <h1>One Woman.<br>One Mission.<br><em>Many Lives.</em></h1>
-          <p>
-            An executive impact showcase recognising the mentorship and community-centred leadership of
-            <strong>Madam Jedida Nzuki</strong>, Programme Lead for NYOTA Laikipia County, Cohort 8.
-            It documents a journey of practical learning, youth empowerment, inclusion and environmental action —
-            and honours the people whose participation gives the programme its meaning.
-          </p>
-          <div class="hero-meta">Leadership · Learning · Service</div>
-        </div>
-        <figure class="hero-art reveal">
-          <span class="image-index">LAIKIPIA · COHORT 08</span>
-          <div class="hero-photo">
-            <img src="https://i.pinimg.com/736x/e3/ec/bb/e3ecbbfb97a33e06952b7e2be5ffc4f8.jpg" alt="NYOTA programme story image representing the beginning of the cohort journey" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="photo-caption">The beginning of something bigger.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section stone" id="brief">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="kicker">01 / Executive Brief</div><h2>A programme with<br>a human centre.</h2></div>
-          <p class="section-desc">NYOTA Cohort 8 is presented as a people-centred learning journey: practical skills, personal growth, peer connection and service to the wider community.</p>
-        </div>
-        <div class="score-grid reveal">
-          <article class="score"><div class="score-no">01</div><h3>Programme<br>Duration</h3><p>A structured on-job experience and skill-development journey. Programme dates and duration can be inserted from the official cohort record.</p></article>
-          <article class="score"><div class="score-no">02</div><h3>Core<br>Curriculum</h3><p>Communication, emotional intelligence, confidence, digital awareness, financial literacy and practical workplace readiness.</p></article>
-          <article class="score"><div class="score-no">03</div><h3>Inclusivity<br>Mandate</h3><p>Encouraging meaningful participation and opportunity for young people, including young women and young mothers.</p></article>
-          <article class="score"><div class="score-no">04</div><h3>Capstone<br>Legacy</h3><p>Taking learning beyond the training space through shared responsibility and community tree-planting.</p></article>
-        </div>
-        <p class="score-note">Reporting standard: this is a qualitative narrative showcase. Add verified dates, participant totals, attendance and measured outcomes only when supported by programme records.</p>
-      </div>
-    </section>
-
-    <section class="section" id="journey">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="kicker">02 / The Field Report</div><h2>The nine-chapter<br>journey.</h2></div>
-          <p class="section-desc">From listening and life skills to inclusive support, celebration and environmental action — a narrative of learning that reaches beyond the training room.</p>
-        </div>
-        <p class="intro-note reveal">At the heart of this journey is leadership expressed through listening, encouragement and the belief that every young person deserves the opportunity to discover what they can contribute.</p>
-
-        <article class="chapter reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/736x/e3/ec/bb/e3ecbbfb97a33e06952b7e2be5ffc4f8.jpg" alt="Visual representing the start of the NYOTA leadership journey" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 01 · Purpose and leadership</span><h3>The woman<br>with a purpose.</h3><p>Before the youth gathered around her, there was a simple conviction: young people deserve opportunities to discover what they are capable of. Madam Jedida Nzuki's role in the cohort journey is presented through the work of creating a space where participants could learn, speak, question, participate and grow.</p><blockquote>“Sometimes empowerment begins with one person deciding to believe in others.”<cite>Leadership reflection</cite></blockquote></div>
-        </article>
-
-        <article class="chapter reverse reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/736x/8e/0e/ab/8e0eabbfa38be88b5ea6aba6da350be7.jpg" alt="A welcoming moment with young programme participants" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 02 · Listening sessions</span><h3>First, she<br>listened.</h3><p>Empowerment does not begin with speaking. It begins with listening. The opening conversations welcomed participants, made room for different experiences and helped establish a learning environment in which young people could feel heard, respected and included.</p><blockquote>“A meaningful programme starts by understanding the people it serves.”<cite>Learning reflection</cite></blockquote></div>
-        </article>
-
-        <article class="chapter reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/736x/e9/c9/de/e9c9de6fc22b7fc4e1575a696233aba7.jpg" alt="A learning and skills development session" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 03 · Practical life and work skills</span><h3>Knowledge became<br>a tool.</h3><p>The learning space became a place to build practical foundations for life and work. The curriculum brings together communication, confidence, emotional intelligence, digital awareness and financial literacy — skills that can help participants navigate opportunities and everyday responsibilities.</p><blockquote>“The purpose of learning is to turn knowledge into opportunity.”<cite>Learning reflection</cite></blockquote><div class="pill-row"><span class="pill">Communication</span><span class="pill">Emotional intelligence</span><span class="pill">Financial literacy</span><span class="pill">Digital awareness</span></div></div>
-        </article>
-
-        <article class="chapter reverse reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/736x/8a/c6/d0/8ac6d0a06fc0d297c932efb36e18ed84.jpg" alt="Mentorship and guidance in a group learning setting" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 04 · Mentorship</span><h3>She sat<br>among them.</h3><p>Leadership did not always mean standing at the front of the room. Sometimes it meant sitting beside someone who needed guidance. Through questions, encouragement and recognition of small steps, mentorship helped participants see their own capacity to progress.</p><blockquote>“Empowerment is helping someone discover that they can do it themselves.”<cite>Mentorship reflection</cite></blockquote></div>
-        </article>
-
-        <article class="chapter reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/1200x/e1/14/90/e11490d53c8695a8c9affcd0063c5147.jpg" alt="Participants working together during a practical group activity" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 05 · Hands-on collaboration</span><h3>She made learning<br>practical.</h3><p>The youth were no longer simply listening. They were discussing, creating, presenting and solving problems together. Practical group work gave participants opportunities to contribute, share responsibility and recognise the strengths that others bring.</p><blockquote>“Learning becomes stronger when people build something together.”<cite>Learning reflection</cite></blockquote><div class="pill-row"><span class="pill">Teamwork</span><span class="pill">Problem solving</span><span class="pill">Leadership</span><span class="pill">Creativity</span></div></div>
-        </article>
-
-        <article class="chapter reverse reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/736x/6b/c7/b3/6bc7b312c2caf7fb7ae1f4441145c33d.jpg" alt="Inclusive youth empowerment and support for young mothers" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 06 · Inclusion and support</span><h3>No one should<br>be left behind.</h3><p>Among young participants are young women and young mothers who may carry responsibilities beyond the learning space. An inclusive approach recognises those realities and affirms that caregiving responsibilities should not erase ambition, dignity or the opportunity to develop skills.</p><blockquote>“When opportunity makes room for everyone, the whole community moves forward.”<cite>Inclusion commitment</cite></blockquote></div>
-        </article>
-
-        <article class="chapter reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/736x/7c/63/42/7c63420fab6d32522614d1c15ad2afa6.jpg" alt="A celebratory group moment marking progress and shared learning" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 07 · Celebration and recognition</span><h3>Then came<br>the celebration.</h3><p>Celebration recognises effort, progress and the courage to keep learning. Smiles, handshakes, friendships and shared milestones can reinforce belonging and remind participants that achievement is found not only in a final result, but also in the steps taken along the way.</p><blockquote>“Every step forward deserves to be seen and encouraged.”<cite>Learning reflection</cite></blockquote></div>
-        </article>
-
-        <article class="chapter reverse reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/236x/86/67/f7/8667f78ab234a31728c01207dfad6927.jpg" alt="Community environmental action as an extension of the learning journey" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 08 · Environmental responsibility</span><h3>The classroom<br>was not the end.</h3><p>The final lesson was not written on a whiteboard. The cohort took its attention beyond the training space and towards community responsibility. Tree-planting connected learning with environmental stewardship and offered a practical expression of care for the place future generations will inherit.</p><blockquote>“A tree planted today is a promise to tomorrow.”<cite>Community action reflection</cite></blockquote></div>
-        </article>
-
-        <article class="chapter reveal">
-          <div class="chapter-image"><img src="https://i.pinimg.com/736x/c9/a2/61/c9a26187a10436ca40fea767dc6cd67b.jpg" alt="A tree-planting moment representing growth and the future" loading="lazy" decoding="async"></div>
-          <div class="chapter-copy"><span class="chapter-label">Chapter 09 · Legacy and continuity</span><h3>And she planted<br>the future.</h3><p>The tree is a symbol of what the programme hopes to nurture: growth that takes patience, care and shared responsibility. Just as time and attention are invested in the potential of young people, the community invests in a healthier environment and a future shaped by participation.</p><blockquote>“A seed needs care before it becomes a tree. So does a young person's dream.”<cite>Closing reflection</cite></blockquote></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section stone" id="outcomes">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="kicker">03 / Program Outcomes</div><h2>Impact beyond<br>the training room.</h2></div>
-          <p class="section-desc">The following areas describe the programme's intended contribution. Add quantitative results only when verified through attendance, assessment and follow-up records.</p>
-        </div>
-        <div class="outcomes reveal">
-          <article class="outcome"><div class="outcome-no">01</div><h3>Workplace readiness</h3><p>Stronger communication, collaboration, emotional awareness and practical confidence to participate constructively in professional settings.</p><small>Personal and professional development</small></article>
-          <article class="outcome"><div class="outcome-no">02</div><h3>Financial confidence</h3><p>Greater familiarity with budgeting, saving and deliberate financial choices as foundations for personal responsibility and independence.</p><small>Life skills and financial capability</small></article>
-          <article class="outcome"><div class="outcome-no">03</div><h3>Inclusive participation</h3><p>A learning environment that values young people's different circumstances and encourages young mothers to remain visible, supported and able to participate.</p><small>Dignity and opportunity</small></article>
-          <article class="outcome"><div class="outcome-no">04</div><h3>Community stewardship</h3><p>Shared environmental action through tree-planting, reinforcing responsibility for local spaces and the generations who will inherit them.</p><small>Environmental responsibility</small></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="legacy" id="legacy">
-      <div class="wrap reveal">
-        <span class="eyebrow">04 / Legacy &amp; Appreciation</span>
-        <h2>She did not simply conduct a training program.<br><em>She planted possibilities.</em></h2>
-        <p>In recognising Madam Jedida Nzuki, we recognise the value of leadership expressed through kindness, patience, mentorship and a commitment to helping others move forward. May the skills strengthened, confidence encouraged and seeds planted through this journey continue to bear fruit across Laikipia.</p>
-        <div class="legacy-sign">With gratitude, NYOTA Laikipia County · Cohort 8</div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="footer-top">
-        <div><div class="footer-title">NYOTA · Laikipia County</div><div class="footer-copy">On-Job Experience &amp; Skill Development Programme<br>Executive status report and impact showcase · Cohort 8</div></div>
-        <div class="footer-copy"><strong style="color:#fff">With appreciation</strong><br>Dedicated to Madam Jedida Nzuki, Programme Lead, and to every participant, mentor and community member contributing to this journey.</div>
-      </div>
-      <div class="footer-meta"><span>County Government of Laikipia · NYOTA programme</span><span>Cohort 8 · Narrative impact showcase</span><span>© <span id="year"></span> · NYOTA Laikipia</span></div>
+</section>
+<section class="panel hidden" id="chatPanel">
+  <div class="panel-head">
+    <div class="chat-top"><div class="office"><div class="office-mark">J</div><div><strong id="chatHeading">Madam Jedida Nzuki’s Office</strong><span id="chatSubheading">NYOTA Laikipia · Official messages</span></div></div><button class="btn secondary" id="refreshButton" type="button">↻ Refresh</button></div>
+  </div>
+  <div class="panel-body">
+    <div id="chatStatus" class="status" role="status" aria-live="polite"></div>
+    <div id="userChat">
+      <div class="chat-window" id="userMessages" aria-live="polite"><div class="empty">Your private conversation will appear here.</div></div>
+      <form id="messageForm">
+        <div class="field"><label for="category">Message category</label><select id="category" required><option>Mentorship Inquiry</option><option>Cohort 8 Support</option><option>Community Initiative</option><option>General Greeting</option></select></div>
+        <div class="compose"><div class="field" style="margin:0"><label for="messageBody">Your message</label><textarea id="messageBody" maxlength="1000" required placeholder="Write your message to the programme office…"></textarea><div class="compose-tools"><span class="counter" id="counter">0 / 1,000</span><span class="counter">Private · Respectful · Direct</span></div></div><button class="btn" id="sendButton" type="submit">Send message</button></div>
+      </form>
     </div>
-  </footer>
-
-  <button class="print-btn" type="button" onclick="window.print()" aria-label="Print or save this report as PDF">↗ &nbsp; Print / Save PDF</button>
-
-  <script>
-    (() => {
-      const bar = document.getElementById('progressBar');
-      const year = document.getElementById('year');
-      year.textContent = new Date().getFullYear();
-
-      const updateProgress = () => {
-        const total = document.documentElement.scrollHeight - window.innerHeight;
-        const value = total > 0 ? (window.scrollY / total) * 100 : 0;
-        bar.style.width = Math.min(100, Math.max(0, value)) + '%';
-      };
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress);
-      updateProgress();
-
-      const revealItems = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, instance) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              instance.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-        revealItems.forEach(item => observer.observe(item));
-      } else {
-        revealItems.forEach(item => item.classList.add('visible'));
-      }
-
-      const navLinks = [...document.querySelectorAll('.nav a')];
-      const targets = ['brief', 'journey', 'outcomes', 'legacy']
-        .map(id => document.getElementById(id));
-      if ('IntersectionObserver' in window) {
-        const navObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach(link => {
-              const active = link.getAttribute('href') === '#' + entry.target.id;
-              link.classList.toggle('active', active);
-              if (active) link.setAttribute('aria-current', 'location');
-              else link.removeAttribute('aria-current');
-            });
-          });
-        }, { rootMargin: '-25% 0px -65% 0px' });
-        targets.forEach(target => navObserver.observe(target));
-      }
-    })();
-  </script>
+    <div id="adminChat" class="hidden">
+      <div class="filter"><div><span class="badge">OFFICE INBOX</span><span class="muted" style="font-size:11px;margin-left:7px">Participant conversations</span></div><label style="font-size:11px"><input type="checkbox" id="unreadOnly"> Unread only</label></div>
+      <div class="admin-layout">
+        <div class="admin-list" id="threadList"><div class="empty">Loading conversations…</div></div>
+        <div class="admin-chat">
+          <div class="chat-window" id="adminMessages"><div class="empty">Select a conversation to view its messages.</div></div>
+          <form id="replyForm" class="hidden"><div class="compose"><div class="field" style="margin:0"><label for="replyBody">Official reply</label><textarea id="replyBody" maxlength="1000" required placeholder="Write an official response…"></textarea></div><button class="btn gold" id="replyButton" type="submit">Send reply</button></div></form>
+        </div>
+      </div>
+    </div>
+    <div class="compose-tools"><span class="counter" id="sessionLabel">Secure session active</span><button class="btn secondary" id="logoutButton" type="button">Sign out</button></div>
+  </div>
+</section>
+<aside class="sidecard">
+  <div class="eyebrow">The programme office</div><h3>One conversation can open a door.</h3><p>Use this channel for guidance, programme support, mentorship requests and ideas that strengthen youth opportunity across Laikipia.</p>
+  <div class="side-rule"></div>
+  <div class="eyebrow">How it works</div>
+  <ol><li>Create an account using your mobile number and a private PIN.</li><li>Sign in to send a message under the most relevant category.</li><li>Return to this portal to read the office’s response.</li></ol>
+  <div class="side-rule"></div>
+  <p><strong>Important:</strong> Do not send passwords, financial account details, identity-document numbers or emergency requests through this portal.</p>
+  <p style="font-size:10px">For emergencies, contact the appropriate local emergency service directly.</p>
+</aside>
+</main>
+<footer class="shell foot"><span>NYOTA Laikipia County · Cohort 8</span><span>Secure participant communication portal · <a href="./impact-report.html">Programme impact report</a></span></footer>
+<script>
+(function(){
+"use strict";
+const API_URL="https://REPLACE-WITH-YOUR-WORKER.workers.dev";
+const TURNSTILE_SITE_KEY="REPLACE_WITH_TURNSTILE_SITE_KEY";
+const ADMIN_MODE=new URLSearchParams(location.search).get("admin")==="true";
+const $=id=>document.getElementById(id);
+let challengeToken="",challengeWidgets={},session=null,selectedThread=null,threads=[],pollTimer=null,mode="register";
+try{session=JSON.parse(sessionStorage.getItem("nyota_portal_session")||"null");}catch(e){session=null;}
+function status(id,message,type){const el=$(id);el.textContent=message;el.className="status show "+(type||"info");}
+function clearStatus(id){$(id).className="status";}
+function setBusy(button,busy,label){button.disabled=busy;button.innerHTML=busy?'<span class="spinner"></span>Please wait…':label;}
+function tokenFor(action){const widget=action==="register"?"register":action==="login"?"login":"admin";return challengeToken[widget]||"";}
+function renderChallenge(){
+ if(!TURNSTILE_SITE_KEY||TURNSTILE_SITE_KEY.indexOf("REPLACE_")===0){["turnstile","turnstileLogin","turnstileAdmin"].forEach(id=>$(id).innerHTML='<span class="muted" style="font-size:10px">Anti-spam verification will appear after the portal is configured.</span>');return;}
+ const render=()=>{if(!window.turnstile)return;[["register","turnstile"],["login","turnstileLogin"],["admin","turnstileAdmin"]].forEach(([key,id])=>{if(challengeWidgets[key]!==undefined)return;challengeWidgets[key]=turnstile.render("#"+id,{sitekey:TURNSTILE_SITE_KEY,theme:"light",callback:t=>challengeToken[key]=t,"expired-callback":()=>challengeToken[key]="","error-callback":()=>challengeToken[key]=""});});};
+ const timer=setInterval(()=>{if(window.turnstile){clearInterval(timer);render();}},250);setTimeout(()=>clearInterval(timer),10000);
+}
+async function api(action,data){
+ if(!API_URL||API_URL.includes("REPLACE-WITH"))throw new Error("The portal API has not been configured yet. Add the deployed Cloudflare Worker URL in index.html.");
+ const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:action},data||{}))});
+ let result;try{result=await response.json();}catch(e){throw new Error("The service returned an unreadable response.");}
+ if(!response.ok||!result.success)throw new Error(result.error||"The request could not be completed.");
+ return result.data;
+}
+function saveSession(data){session={token:data.token,user:data.user};sessionStorage.setItem("nyota_portal_session",JSON.stringify(session));}
+function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+function resetChallenge(key){if(challengeWidgets[key]!==undefined&&window.turnstile){turnstile.reset(challengeWidgets[key]);}challengeToken[key]="";}
+function showAuth(next){stopPolling();$("authPanel").classList.remove("hidden");$("chatPanel").classList.add("hidden");$("authTabs").classList.toggle("hidden",ADMIN_MODE);$("registerForm").classList.toggle("hidden",next!=="register"||ADMIN_MODE);$("loginForm").classList.toggle("hidden",next!=="login"||ADMIN_MODE);$("adminForm").classList.toggle("hidden",!ADMIN_MODE);$("authTitle").textContent=ADMIN_MODE?"Programme office access":next==="register"?"Join the NYOTA community":"Welcome back";$("authSubtitle").textContent=ADMIN_MODE?"Administrator authentication is required to access participant conversations.":next==="register"?"Create a participant account to begin a private conversation with the programme office.":"Sign in with your registered mobile number and portal PIN.";mode=next;}
+function renderMessages(target,messages,admin){
+ target.replaceChildren();
+ if(!messages||!messages.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No messages yet. Your conversation starts here.";target.appendChild(empty);return;}
+ messages.forEach(m=>{const bubble=document.createElement("article");bubble.className="bubble "+(admin?(m.senderRole==="admin"?"mine":""):(m.senderRole==="user"?"mine":""));const meta=document.createElement("div");meta.className="meta";const date=new Date(m.createdAt);meta.textContent=(m.senderRole==="admin"?"Madam Jedida Nzuki’s Office":admin?(m.senderName||"Participant"):"You")+" · "+(isNaN(date.getTime())?"":date.toLocaleString());const text=document.createElement("p");text.textContent=m.body||"";bubble.append(meta,text);if(m.category){const tag=document.createElement("div");tag.className="tag";tag.textContent=m.category;bubble.appendChild(tag);}target.appendChild(bubble);});
+ target.scrollTop=target.scrollHeight;
+}
+async function loadUserMessages(showError){try{const data=await api("messagesList",{token:session.token});renderMessages($("userMessages"),data.messages,false);await api("userMarkRead",{token:session.token});if(showError)status("chatStatus","Conversation refreshed.","success");}catch(e){if(showError)status("chatStatus",e.message,"error");else if(/expired|sign in/i.test(e.message)){logout();}}}
+async function loadThreads(){
+ try{
+  const data=await api("adminThreads",{token:session.token,unreadOnly:$("unreadOnly").checked});threads=data.threads||[];
+  const list=$("threadList");list.replaceChildren();
+  if(!threads.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No conversations match this filter.";list.appendChild(empty);return;}
+  threads.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="thread"+(selectedThread===t.threadId?" selected":"");const name=document.createElement("strong");name.textContent=t.participantName||"Participant";const meta=document.createElement("span");meta.textContent=new Date(t.lastAt).toLocaleString()+" · "+t.unread+" unread";const preview=document.createElement("p");preview.textContent=(t.lastMessage&&t.lastMessage.body||"").slice(0,90);b.append(name,meta,preview);b.addEventListener("click",()=>selectThread(t.threadId));list.appendChild(b);});
+  if(selectedThread){const found=threads.find(t=>t.threadId===selectedThread);if(found)await loadAdminConversation(selectedThread);}
+ }catch(e){status("chatStatus",e.message,"error");if(/expired|sign in/i.test(e.message))logout();}
+}
+async function selectThread(id){selectedThread=id;const t=threads.find(x=>x.threadId===id);if(t){renderMessages($("adminMessages"),[t.lastMessage].filter(Boolean),true);}await loadAdminConversation(id);$("replyForm").classList.remove("hidden");}
+async function loadAdminConversation(id){
+ try{const data=await api("adminThreads",{token:session.token,unreadOnly:false});threads=data.threads||[];const t=threads.find(x=>x.threadId===id);if(!t)return;
+ // Thread list endpoint intentionally returns a compact inbox preview; fetch the complete thread through a dedicated action.
+ const conversation=await api("adminConversation",{token:session.token,threadId:id});
+ renderMessages($("adminMessages"),conversation.messages||[],true);
+ await api("adminMarkRead",{token:session.token,messageIds:(conversation.messages||[]).filter(m=>m.senderRole==="user").map(m=>m.messageId)});
+ }catch(e){status("chatStatus",e.message,"error");}
+}
+function enterPortal(){
+ $("authPanel").classList.add("hidden");$("chatPanel").classList.remove("hidden");$("sessionLabel").textContent="Signed in as "+(session.user.fullName||"Programme office");
+ $("userChat").classList.toggle("hidden",session.user.role==="admin");$("adminChat").classList.toggle("hidden",session.user.role!=="admin");
+ $("chatHeading").textContent=session.user.role==="admin"?"Office inbox":"Madam Jedida Nzuki’s Office";
+ $("chatSubheading").textContent=session.user.role==="admin"?"Administrator · Confidential participant messages":"NYOTA Laikipia · Official messages";
+ if(session.user.role==="admin"){loadThreads();}else{loadUserMessages(false);}
+ stopPolling();pollTimer=setInterval(()=>{if(session&&session.user.role==="admin")loadThreads();else if(session)loadUserMessages(false);},15000);
+}
+function logout(){stopPolling();session=null;sessionStorage.removeItem("nyota_portal_session");selectedThread=null;showAuth(ADMIN_MODE?"admin":"register");status("authStatus","You have been signed out.","info");}
+$("registerTab").addEventListener("click",()=>{showAuth("register");$("registerTab").classList.add("active");$("loginTab").classList.remove("active");clearStatus("authStatus");});
+$("loginTab").addEventListener("click",()=>{showAuth("login");$("loginTab").classList.add("active");$("registerTab").classList.remove("active");clearStatus("authStatus");});
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearStatus("authStatus");const button=$("registerButton");setBusy(button,true,"Create secure account");
+ try{
+  if($("website").value)throw new Error("Unable to process registration.");
+  const data=await api("register",{fullName:$("fullName").value,phone:$("regPhone").value,subCounty:$("subCounty").value,ward:$("ward").value,role:$("role").value,pin:$("regPin").value,website:$("website").value,turnstileToken:tokenFor("register")});
+  saveSession(data);enterPortal();
+ }catch(err){status("authStatus",err.message,"error");resetChallenge("register");}
+ finally{setBusy(button,false,"Create secure account");}
+});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearStatus("authStatus");const button=$("loginButton");setBusy(button,true,"Sign in securely");
+ try{const data=await api("login",{phone:$("loginPhone").value,pin:$("loginPin").value,turnstileToken:tokenFor("login")});saveSession(data);enterPortal();}
+ catch(err){status("authStatus",err.message,"error");resetChallenge("login");}
+ finally{setBusy(button,false,"Sign in securely");}
+});
+$("adminForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearStatus("authStatus");const button=$("adminButton");setBusy(button,true,"Open office inbox");
+ try{const data=await api("adminLogin",{pin:$("adminPin").value,turnstileToken:tokenFor("admin")});saveSession(data);enterPortal();}
+ catch(err){status("authStatus",err.message,"error");resetChallenge("admin");}
+ finally{setBusy(button,false,"Open office inbox");}
+});
+$("messageBody").addEventListener("input",()=>{$("counter").textContent=$("messageBody").value.length+" / 1,000";});
+$("messageForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearStatus("chatStatus");const button=$("sendButton");setBusy(button,true,"Send message");
+ try{await api("messageSend",{token:session.token,category:$("category").value,body:$("messageBody").value});$("messageBody").value="";$("counter").textContent="0 / 1,000";await loadUserMessages(false);status("chatStatus","Your message has been sent to the programme office.","success");}
+ catch(err){status("chatStatus",err.message,"error");}
+ finally{setBusy(button,false,"Send message");}
+});
+$("refreshButton").addEventListener("click",()=>session.user.role==="admin"?loadThreads():loadUserMessages(true));
+$("logoutButton").addEventListener("click",logout);
+$("unreadOnly").addEventListener("change",loadThreads);
+$("replyForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!selectedThread)return;const button=$("replyButton");setBusy(button,true,"Send reply");
+ try{await api("adminReply",{token:session.token,threadId:selectedThread,body:$("replyBody").value});$("replyBody").value="";await loadAdminConversation(selectedThread);await loadThreads();status("chatStatus","Official reply sent.","success");}
+ catch(err){status("chatStatus",err.message,"error");}
+ finally{setBusy(button,false,"Send reply");}
+});
+renderChallenge();
+if(ADMIN_MODE){showAuth("admin");$("authTabs").classList.add("hidden");}
+else if(session&&session.token&&session.user){enterPortal();}
+else{showAuth("register");}
+})();
+</script>
 </body>
 </html>
