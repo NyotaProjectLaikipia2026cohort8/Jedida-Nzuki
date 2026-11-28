@@ -48,6 +48,7 @@ function doPost(e) {
       case 'messageSend': result = messageSend_(payload); break;
       case 'messagesList': result = messagesList_(payload); break;
       case 'adminThreads': result = adminThreads_(payload); break;
+      case 'adminConversation': result = adminConversation_(payload); break;
       case 'adminReply': result = adminReply_(payload); break;
       case 'adminMarkRead': result = adminMarkRead_(payload); break;
       case 'userMarkRead': result = userMarkRead_(payload); break;
@@ -169,6 +170,22 @@ function adminThreads_(p) {
   threads.sort(function(a,b){return String(b.lastAt).localeCompare(String(a.lastAt));});
   if (p.unreadOnly) threads = threads.filter(function(t){return t.unread>0;});
   return {threads:threads.slice(0,200)};
+}
+
+
+function adminConversation_(p) {
+  requireAdmin_(p);
+  const threadId=String(p.threadId || '');
+  if(!threadId) throw new Error('Select a conversation first.');
+  const sh=sheet_(APP.SHEETS.MESSAGES), values=sh.getDataRange().getDisplayValues(), out=[];
+  for(let i=1;i<values.length;i++) {
+    if(unsafe_(values[i][1])===threadId) {
+      const r=values[i];
+      out.push(messageObject_(r));
+      if(r[3]==='user' && !r[7]) sh.getRange(i+1,8).setValue(new Date().toISOString());
+    }
+  }
+  return {threadId:threadId,messages:out.slice(-200)};
 }
 
 function adminReply_(p) {
