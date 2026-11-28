@@ -8,10 +8,12 @@ enabled = true
 [observability.traces]
 enabled = true
 
-[[kv_namespaces]]
-binding = "RATE_LIMITS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
 
-[vars]
-# Set GAS_URL and Turnstile site key in the frontend.
-# Secrets must be configured with wrangler secret put; never commit them here.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
+
+# Secrets are configured with wrangler secret put; never commit them here.
