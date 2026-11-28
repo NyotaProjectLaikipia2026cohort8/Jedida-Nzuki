@@ -48,7 +48,7 @@ Use a current Wrangler CLI (4.x) and sign in:
 
 From this repository directory, use wrangler.toml and worker.js. The Durable Object migration in wrangler.toml creates the per-IP rate-limiter namespace.
 
-Set the following Worker secrets. Use unique, high-entropy values for the first three; do not reuse passwords:
+Set the following Worker secrets. GATEWAY_SECRET, SESSION_SECRET and PIN_PEPPER must be three different random values. Generate each with openssl rand -hex 32 (run it three separate times). Do not reuse passwords:
 
     npx wrangler secret put GAS_URL
     npx wrangler secret put GATEWAY_SECRET
@@ -58,7 +58,7 @@ Set the following Worker secrets. Use unique, high-entropy values for the first 
     npx wrangler secret put TURNSTILE_SECRET
 
 Values:
-- GAS_URL: the deployed Apps Script /exec URL.
+- GAS_URL: the deployed Apps Script /exec URL (this is a URL, not a random secret).
 - GATEWAY_SECRET: exactly the same random value stored in Apps Script Script Properties.
 - SESSION_SECRET: a separate random secret, at least 32 random bytes.
 - PIN_PEPPER: another separate random secret, at least 32 random bytes.
