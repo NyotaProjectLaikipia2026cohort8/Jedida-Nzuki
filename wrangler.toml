@@ -1,0 +1,17 @@
+name = "nyota-jedida-portal-api"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[kv_namespaces]]
+binding = "RATE_LIMITS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# Set GAS_URL and Turnstile site key in the frontend.
+# Secrets must be configured with wrangler secret put; never commit them here.
