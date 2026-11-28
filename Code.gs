@@ -145,7 +145,6 @@ function messagesList_(p) {
     const r = values[i];
     if (unsafe_(r[1]) === actor.userId) {
       out.push(messageObject_(r));
-      if (r[3] === 'admin' && !r[8]) sh.getRange(i+1,9).setValue(new Date().toISOString());
     }
   }
   return {messages:out.slice(-150),user:actor};
@@ -182,7 +181,6 @@ function adminConversation_(p) {
     if(unsafe_(values[i][1])===threadId) {
       const r=values[i];
       out.push(messageObject_(r));
-      if(r[3]==='user' && !r[7]) sh.getRange(i+1,8).setValue(new Date().toISOString());
     }
   }
   return {threadId:threadId,messages:out.slice(-200)};
@@ -209,19 +207,27 @@ function adminMarkRead_(p) {
   const ids = Array.isArray(p.messageIds) ? p.messageIds.slice(0,200) : [];
   const wanted = {};
   ids.forEach(function(id){wanted[String(id)]=true;});
-  const sh=sheet_(APP.SHEETS.MESSAGES), values=sh.getDataRange().getDisplayValues();
-  for(let i=1;i<values.length;i++) {
-    if(wanted[values[i][0]] && values[i][3]==='user' && !values[i][7]) sh.getRange(i+1,8).setValue(new Date().toISOString());
-  }
-  return {updated:ids.length};
+  const lock=LockService.getScriptLock();
+  if(!lock.tryLock(10000)) throw new Error('The service is busy. Please try again.');
+  try {
+    const sh=sheet_(APP.SHEETS.MESSAGES), values=sh.getDataRange().getDisplayValues();
+    for(let i=1;i<values.length;i++) {
+      if(wanted[values[i][0]] && values[i][3]==='user' && !values[i][7]) sh.getRange(i+1,8).setValue(new Date().toISOString());
+    }
+    return {updated:ids.length};
+  } finally { lock.releaseLock(); }
 }
 
 function userMarkRead_(p) {
-  const actor=requireUser_(p), sh=sheet_(APP.SHEETS.MESSAGES), values=sh.getDataRange().getDisplayValues();
-  for(let i=1;i<values.length;i++) {
-    if(unsafe_(values[i][1])===actor.userId && values[i][3]==='admin' && !values[i][8]) sh.getRange(i+1,9).setValue(new Date().toISOString());
-  }
-  return {ok:true};
+  const actor=requireUser_(p), lock=LockService.getScriptLock();
+  if(!lock.tryLock(10000)) throw new Error('The service is busy. Please try again.');
+  try {
+    const sh=sheet_(APP.SHEETS.MESSAGES), values=sh.getDataRange().getDisplayValues();
+    for(let i=1;i<values.length;i++) {
+      if(unsafe_(values[i][1])===actor.userId && values[i][3]==='admin' && !values[i][8]) sh.getRange(i+1,9).setValue(new Date().toISOString());
+    }
+    return {ok:true};
+  } finally { lock.releaseLock(); }
 }
 
 function requireUser_(p) {
