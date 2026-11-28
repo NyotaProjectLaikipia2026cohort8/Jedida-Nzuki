@@ -27,6 +27,10 @@ export default {
       const action = String(body.action || "");
       if (["register","login","adminLogin"].includes(action)) {
         await rateLimit(env, action + ":" + ip, action === "register" ? 5 : 10, 3600);
+        if (action === "login") {
+          const accountPhone = normalizePhone(body.phone);
+          await rateLimit(env, "login-account:" + await sha256(accountPhone), 10, 3600);
+        }
         await verifyTurnstile(body.turnstileToken, ip, env);
       } else if (action === "messageSend") {
         await rateLimit(env,"message:" + ip,20,3600);
@@ -207,7 +211,7 @@ function base64url(bytes) {let s="";bytes.forEach(b=>s+=String.fromCharCode(b));
 function base64urlBytes(s) {const x=s.replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(x+"=".repeat((4-x.length%4)%4)),c=>c.charCodeAt(0));}
 function httpError(message,status=400) {const e=new Error(message);e.status=status;return e;}
 function safeError(e) {return e && e.message ? String(e.message).slice(0,240) : "The request could not be completed.";}
-function json(obj,status=200) {return new Response(JSON.stringify(obj),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
+function json(obj,status=200) {return new Response(JSON.stringify(obj),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Content-Security-Policy":"default-src 'none'; frame-ancestors 'none'"}});}
 function corsHeaders(origin) {return {"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"86400","Vary":"Origin"};}
 function withCors(response,origin) {const h=new Headers(response.headers);Object.entries(corsHeaders(origin)).forEach(([k,v])=>h.set(k,v));h.set("Cross-Origin-Resource-Policy","same-site");return new Response(response.body,{status:response.status,headers:h});}
 
